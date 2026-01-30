@@ -35,9 +35,9 @@ TagManager:
   - 
   - 
   - 
-  - ground
-  - knockCollision
-  - camera Collision
+  - 
+  - 
+  - 
   m_SortingLayers:
   - name: Default
     uniqueID: 0
