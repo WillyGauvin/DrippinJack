@@ -623,7 +623,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9fa816c817406ff4c9392824f57291ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Startup
-  Scene: SampleScene
+  Scene: MainMenu
 --- !u!4 &2137370874
 Transform:
   m_ObjectHideFlags: 0
