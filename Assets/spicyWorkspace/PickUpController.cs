@@ -1,0 +1,178 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class PickUpController : MonoBehaviour
+{
+    [Header("Pick Up Settings")]
+    [SerializeField] Transform holdArea;
+    [SerializeField] private LayerMask CarryLayer;
+    private GameObject heldObject;
+    private Rigidbody heldObjectRb;
+    public InputActionReference interact;
+    public bool isHolding = false;
+    public float maxSweat = 10f;
+    private CarryItem heldCarryItem;
+
+    [Header("Placement Settings")]
+    private float dot;
+    private Vector3 dirToPodium;
+    [SerializeField] private float facingDotThreshold = 0.3f;
+    [SerializeField] private float minFacingDistance = 0.6f;
+
+    public bool canPlaceObject = false;
+    public GameObject objectPlacement = null;
+
+    [Header("Physics Settings")]
+    [SerializeField] private float pickUpRange = 5f;
+    [SerializeField] private float pickUpForce = 150f;
+    void Update()
+    {
+        if(heldObject != null)
+        {   
+            MoveObject();
+            
+            if(heldCarryItem.wetMeterCounter >= maxSweat)
+            {
+                DropObject();
+            }
+        }
+        if(objectPlacement != null && heldObject != null)
+        {   
+            Transform origin = this.transform;
+
+            Vector3 toPodium = objectPlacement.transform.position - origin.position;
+            float dist = toPodium.magnitude;
+
+            // Horizontal-only facing check
+            Vector3 forward = origin.forward;
+            toPodium.y = 0f;
+            forward.y = 0f;
+
+            if (toPodium.sqrMagnitude > 0.0001f && forward.sqrMagnitude > 0.0001f)
+            {
+                toPodium.Normalize();
+                forward.Normalize();
+                dot = Vector3.Dot(forward, toPodium);
+            }
+            else
+            {
+                dot = 1f; // degenerate case: treat as facing
+            }
+            canPlaceObject = dist <= minFacingDistance || dot >= facingDotThreshold;
+        }
+        else
+        {
+            canPlaceObject = false;
+        }
+
+    }
+
+    void FixedUpdate()
+    {
+        
+    }
+
+    void PickUpObject(GameObject pickObj)
+    {
+        if(pickObj.GetComponent<Rigidbody>())
+        {
+            heldObjectRb = pickObj.GetComponent<Rigidbody>();
+            heldObjectRb.useGravity = false;
+            heldObjectRb.linearDamping = 10;
+            heldObjectRb.constraints = RigidbodyConstraints.FreezeRotation;
+
+            heldObjectRb.transform.parent = holdArea;
+            heldObject = pickObj;
+            heldCarryItem = pickObj.GetComponent<CarryItem>();
+            heldCarryItem.isHeld = true;
+            isHolding = true;
+        }
+    }
+
+    void MoveObject()
+    {
+        if (Vector3.Distance(heldObject.transform.position, holdArea.position) > 0.1f)
+        {
+            Vector3 moveDirection = holdArea.position - heldObject.transform.position;
+            heldObjectRb.AddForce(moveDirection * pickUpForce);
+        }
+    }
+
+    void PlaceObject()
+    {   
+        if(!isHolding) return;
+        else if(objectPlacement != null)
+        {   
+            if(canPlaceObject)
+            {   
+                Debug.Log("Placing Object");
+                heldObjectRb.useGravity = true;
+                heldObjectRb.linearDamping = 1;
+                heldObjectRb.constraints = RigidbodyConstraints.None;
+                heldObjectRb.transform.position = objectPlacement.transform.position;
+                heldObjectRb.transform.parent = null;
+                heldObject.GetComponent<CarryItem>().isHeld = false;
+
+
+                heldObject = null;
+                isHolding = false;   
+            }     
+        }
+    }
+
+    void DropObject()
+    {
+        Debug.Log("Dropping Object");
+        heldObjectRb.useGravity = true;
+        heldObjectRb.linearDamping = 1;
+        heldObjectRb.constraints = RigidbodyConstraints.None;
+        heldObject.GetComponent<CarryItem>().isHeld = false;
+
+        heldObjectRb.transform.parent = null;
+        heldObject = null;
+        isHolding = false;
+            
+    }
+
+    private void Interact(InputAction.CallbackContext ctx)
+    {   
+        
+        // if (!ctx.performed) return;
+        if(heldObject == null)
+        {
+            Debug.Log("Picked up");
+            RaycastHit hit;
+            if(Physics.SphereCast(transform.position, 0.5f, transform.forward,  out hit, pickUpRange, CarryLayer))
+            {   
+                PickUpObject(hit.transform.gameObject);
+                
+            }
+        }
+        else if(canPlaceObject && heldObject != null)
+        {
+            PlaceObject();
+        }
+        else
+        {
+            DropObject();
+        }
+
+        
+    }
+
+    private void OnEnable()
+    {   
+        interact.action.Enable();
+        // interact.action.performed += Interact;
+        interact.action.started += Interact;
+    }
+
+    private void OnDisable()
+    {
+        interact.action.started -= Interact;
+        interact.action.Disable();
+        // interact.action.performed -= Interact;
+    }
+
+
+}
