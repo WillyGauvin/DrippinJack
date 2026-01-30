@@ -34,7 +34,7 @@ ModelImporter:
       name: A_Player_Stand_Run_Lean_C
       takeName: A_Player_Stand_Run_Lean_C
       internalID: -130132325873595474
-      firstFrame: 0.99
+      firstFrame: 0.95
       lastFrame: 1
       wrapMode: 0
       orientationOffsetY: 0
