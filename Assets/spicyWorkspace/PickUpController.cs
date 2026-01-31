@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -25,6 +26,10 @@ public class PickUpController : MonoBehaviour
     [Header("Physics Settings")]
     [SerializeField] private float pickUpRange = 5f;
     [SerializeField] private float pickUpForce = 150f;
+
+    public Action OnDrop;
+    public Action OnPickup;
+
     void Update()
     {   
         if(heldObject != null)
@@ -86,6 +91,8 @@ public class PickUpController : MonoBehaviour
             heldCarryItem = pickObj.GetComponent<CarryItem>();
             heldCarryItem.isHeld = true;
             isHolding = true;
+
+            OnPickup?.Invoke();
         }
     }
 
@@ -115,12 +122,14 @@ public class PickUpController : MonoBehaviour
 
 
                 heldObject = null;
-                isHolding = false;   
+                isHolding = false;
+
+                OnDrop?.Invoke();
             }     
         }
     }
 
-    void DropObject()
+    public void DropObject()
     {
         Debug.Log("Dropping Object");
         heldObjectRb.useGravity = true;
@@ -131,7 +140,8 @@ public class PickUpController : MonoBehaviour
         heldObjectRb.transform.parent = null;
         heldObject = null;
         isHolding = false;
-            
+
+        OnDrop?.Invoke();
     }
 
     private void Interact(InputAction.CallbackContext ctx)

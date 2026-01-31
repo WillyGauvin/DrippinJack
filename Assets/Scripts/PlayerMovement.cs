@@ -1,4 +1,5 @@
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Windows;
 
@@ -16,6 +17,12 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float carryFriction = 0.3f;            // Natural slowing
     [SerializeField] private float carryReverseResistance = 0.5f; // How hard it is to reverse
 
+    [Header("Lean Values")]
+    [SerializeField] private float graceTimeBeforeDrop;
+    [SerializeField] private float carryMomentumThreshold;
+    private float carryMomentum;
+    private float timeUntilDrop;
+
     private float leanForce;
     private float maxSpeed;
     private float friction;
@@ -23,6 +30,7 @@ public class PlayerMovement : MonoBehaviour
 
     [Header("References")]
     [SerializeField] private Transform orientation;
+    [SerializeField] private PickUpController pickUpController;
 
     [SerializeField] private Rigidbody rb;
 
@@ -41,12 +49,20 @@ public class PlayerMovement : MonoBehaviour
     private void OnEnable()
     {
         PlayerController.OnToggleMovement += OnToggleMovement;
+
+        pickUpController.OnPickup += OnPickupItem;
+        pickUpController.OnDrop += OnDropItem;
+
         rb.isKinematic = false;
     }
 
     private void OnDisable()
     {
         PlayerController.OnToggleMovement -= OnToggleMovement;
+
+        pickUpController.OnPickup -= OnPickupItem;
+        pickUpController.OnDrop -= OnDropItem;
+
         rb.isKinematic = true;
     }
 
@@ -55,12 +71,12 @@ public class PlayerMovement : MonoBehaviour
         isCarrying = !isCarrying;
 
         if (isCarrying)
-            OnCarryItem();
+            OnPickupItem();
         else
             OnDropItem();
     }
 
-    public void OnCarryItem()
+    public void OnPickupItem()
     {
         leanForce = carryLeanForce;
         maxSpeed = carryMaxSpeed;
@@ -116,6 +132,35 @@ public class PlayerMovement : MonoBehaviour
         {
             horizontalVel = horizontalVel.normalized * maxSpeed;
             rb.linearVelocity = new Vector3(horizontalVel.x, rb.linearVelocity.y, horizontalVel.z);
+        }
+    }
+
+    private void Update()
+    {
+        UpdateLean();
+    }
+
+    private void UpdateLean()
+    {
+        if (!pickUpController.isHolding)
+        {
+            carryMomentum = 0.0f;
+            timeUntilDrop = 0.0f;
+            return;
+        }
+
+        float speed = rb.linearVelocity.magnitude;
+
+        carryMomentum = speed / maxSpeed;
+
+        if (carryMomentum >= carryMomentumThreshold)
+        {
+            timeUntilDrop += Time.deltaTime;
+
+            if (timeUntilDrop >= graceTimeBeforeDrop)
+            {
+                pickUpController.DropObject();
+            }
         }
     }
 }
