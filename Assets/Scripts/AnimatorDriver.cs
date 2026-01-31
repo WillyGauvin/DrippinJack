@@ -25,6 +25,7 @@ public class AnimatorDriver : MonoBehaviour
 
     [Header("References")]
     [SerializeField] private PickUpController pickUpController;
+    [SerializeField] private PlayerMovement playerMovement;
 
 
     void Awake()
@@ -36,6 +37,8 @@ public class AnimatorDriver : MonoBehaviour
     {
 
         animator.SetBool("bIsCarrying", pickUpController.isHolding);
+
+        animator.SetFloat("MomentumLean", playerMovement.CarryMomentum);
 
         //Set Speed
         Vector3 velocity = rb.linearVelocity;
