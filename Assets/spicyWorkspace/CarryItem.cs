@@ -59,12 +59,12 @@ public class CarryItem : MonoBehaviour
     void OnCollisionEnter(Collision collider)
     {      
         //floor
-        if(collider.gameObject.layer == 8)
+        if(collider.gameObject.layer == 16)
         {
             health -= 1;
         }
         // wall
-        if(collider.gameObject.layer == 7)
+        if(collider.gameObject.layer == 15)
         {
             speed = rb.linearVelocity.sqrMagnitude;
             if(speed > 2)

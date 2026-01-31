@@ -13,6 +13,7 @@ public class PickUpController : MonoBehaviour
     public bool isHolding = false;
     public float maxSweat = 10f;
     private CarryItem heldCarryItem;
+    public GameObject orientation;
 
     [Header("Placement Settings")]
     private float dot;
@@ -41,6 +42,7 @@ public class PickUpController : MonoBehaviour
                 DropObject();
             }
         }
+
         if(objectPlacement != null && heldObject != null)
         {   
             Transform origin = this.transform;
@@ -151,7 +153,8 @@ public class PickUpController : MonoBehaviour
         if(heldObject == null)
         {
             RaycastHit hit;
-            if(Physics.SphereCast(transform.position, 0.5f, transform.forward,  out hit, pickUpRange, CarryLayer))
+            // if(Physics.SphereCast(transform.position, 0.8f, orientation.transform.forward,  out hit, pickUpRange, CarryLayer))
+            if(Physics.Raycast(transform.position, orientation.transform.forward,  out hit, pickUpRange, CarryLayer))
             {   
                 PickUpObject(hit.transform.gameObject);
                 Debug.Log("Picked up");
