@@ -26,6 +26,8 @@ public class PlayerController : MonoBehaviour
 
     public static event Action OnToggleMovement;
 
+    [SerializeField] private Ragdoll ragdoll;
+
     private void Awake()
     {
         Instance = this;
@@ -79,7 +81,7 @@ public class PlayerController : MonoBehaviour
 
     private void ToggleRagDoll(InputAction.CallbackContext ctx)
     {
-        RagdollEnabler.Instance.Toggle();
+        ragdoll.TriggerRagdoll(new Vector3(-20.0f, 0.0f, 0.0f), new Vector3(-4f, 1.5f, -4f));
     }
 
     public void SetActionMap(ActionMap map)
@@ -100,6 +102,7 @@ public class PlayerController : MonoBehaviour
 
     private void PauseGame()
     {
-        MenuManager.Instance.Pause();
+        if (MenuManager.Instance != null)
+            MenuManager.Instance.Pause();
     }
 }
