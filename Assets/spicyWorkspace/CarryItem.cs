@@ -10,8 +10,10 @@ public class CarryItem : MonoBehaviour
     [Header("Item States")]
     [SerializeField] public GameObject intactObject;
     [SerializeField] public GameObject brokenObject;
-    BoxCollider itemCollider;
+    public BoxCollider itemCollider;
     public bool isHeld = false;
+    private float speed;
+    public Rigidbody rb;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -19,11 +21,11 @@ public class CarryItem : MonoBehaviour
         
     }
 
+
     private void Awake()
     {
         intactObject.SetActive(true);
         brokenObject.SetActive(false);
-        itemCollider = GetComponent<BoxCollider>();
     }
 
     // Update is called once per frame
@@ -55,10 +57,20 @@ public class CarryItem : MonoBehaviour
     }
 
     void OnCollisionEnter(Collision collider)
-    {   
-        if(collider.gameObject.name == "Ground")
+    {      
+        //floor
+        if(collider.gameObject.layer == 8)
         {
             health -= 1;
+        }
+        // wall
+        if(collider.gameObject.layer == 7)
+        {
+            speed = rb.linearVelocity.sqrMagnitude;
+            if(speed > 2)
+            {
+                health -=1;
+            }
         }
     }
 

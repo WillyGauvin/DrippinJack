@@ -26,7 +26,7 @@ public class PickUpController : MonoBehaviour
     [SerializeField] private float pickUpRange = 5f;
     [SerializeField] private float pickUpForce = 150f;
     void Update()
-    {
+    {   
         if(heldObject != null)
         {   
             MoveObject();
@@ -140,11 +140,11 @@ public class PickUpController : MonoBehaviour
         // if (!ctx.performed) return;
         if(heldObject == null)
         {
-            Debug.Log("Picked up");
             RaycastHit hit;
             if(Physics.SphereCast(transform.position, 0.5f, transform.forward,  out hit, pickUpRange, CarryLayer))
             {   
                 PickUpObject(hit.transform.gameObject);
+                Debug.Log("Picked up");
                 
             }
         }

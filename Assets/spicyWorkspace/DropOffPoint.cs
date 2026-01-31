@@ -36,7 +36,7 @@ public class DropOffPoint : MonoBehaviour
 
     private void OnTriggerExit(Collider player)
     {   
-        if(player.gameObject.name == "Player")
+        if(player.gameObject.tag == "Player")
         {
             PickUpController pickUpController = player.GetComponentInChildren<PickUpController>();
             pickUpController.canPlaceObject = false;
