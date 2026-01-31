@@ -3217,7 +3217,9 @@ MonoBehaviour:
   faceDownStandUpClipName: A_Player_Getup_F
   timeToResetBones: 0.5
   playerMovement: {fileID: 1175295274}
-  playerPrefab: {fileID: 1175295269}
+  playerRoot: {fileID: 1175295269}
+  ragDollRoot: {fileID: 993221992}
+  followCamera: {fileID: 186597364}
   hipsBone: {fileID: 993221992}
 --- !u!95 &1409468061
 Animator:
