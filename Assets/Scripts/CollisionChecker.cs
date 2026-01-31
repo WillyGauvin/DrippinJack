@@ -18,7 +18,7 @@ public class CollisionComponent : MonoBehaviour
 
         Vector3 normal = collision.contacts[0].normal;
 
-        float impactSpeed = Vector3.Dot(collision.relativeVelocity,-normal);
+        float impactSpeed = Mathf.Abs(Vector3.Dot(collision.relativeVelocity,-normal));
 
         Debug.Log("Impact Speed: " + impactSpeed);
 
