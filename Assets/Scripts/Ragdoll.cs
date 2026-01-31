@@ -44,7 +44,7 @@ public class Ragdoll : MonoBehaviour
 
     void Awake()
     {
-        ragdollRigidbodies = GetComponentsInChildren<Rigidbody>();
+        ragdollRigidbodies = armetureRoot.GetComponentsInChildren<Rigidbody>();
         animator = GetComponent<Animator>();
 
         bones = hipsBone.GetComponentsInChildren<Transform>();
@@ -118,47 +118,47 @@ public class Ragdoll : MonoBehaviour
 
     private void DisableRagdoll()
     {
-        // Cache world transform
-        Transform ragdollTransform = transform;
-        Transform originalParent = ragdollTransform.parent;
+        //// Cache world transform
+        //Transform ragdollTransform = transform;
+        //Transform originalParent = ragdollTransform.parent;
 
-        Vector3 worldPos = ragdollTransform.position;
-        Quaternion worldRot = ragdollTransform.rotation;
+        //Vector3 worldPos = ragdollTransform.position;
+        //Quaternion worldRot = ragdollTransform.rotation;
 
-        // Detach ragdoll
-        ragdollTransform.SetParent(null, true);
+        //// Detach ragdoll
+        //ragdollTransform.SetParent(null, true);
 
-        // Move player root to ragdoll
-        playerRoot.position = worldPos;
-        playerRoot.rotation = Quaternion.Euler(0f, worldRot.eulerAngles.y, 0f);
+        //// Move player root to ragdoll
+        //playerRoot.position = worldPos;
+        //playerRoot.rotation = Quaternion.Euler(0f, worldRot.eulerAngles.y, 0f);
 
-        // Reattach ragdoll
-        ragdollTransform.SetParent(playerRoot, true);
+        //// Reattach ragdoll
+        //ragdollTransform.SetParent(playerRoot, true);
 
-        // Reset local space
-        ragdollTransform.localPosition = Vector3.zero;
-        ragdollTransform.localRotation = Quaternion.identity;
+        //// Reset local space
+        //ragdollTransform.localPosition = Vector3.zero;
+        //ragdollTransform.localRotation = Quaternion.identity;
 
-        foreach (var rb in ragdollRigidbodies)
-            rb.isKinematic = true;
-
-        animator.enabled = true;
-        playerMovement.enabled = true;
-
-        //foreach (var rigidbody in ragdollRigidbodies)
-        //{
-        //    rigidbody.isKinematic = true;
-        //}
-
-        //Vector3 worldPosition = transform.position;
-
-        //playerPrefab.transform.position = worldPosition;
-
-        //transform.localPosition = Vector3.zero; 
+        //foreach (var rb in ragdollRigidbodies)
+        //    rb.isKinematic = true;
 
         //animator.enabled = true;
         //playerMovement.enabled = true;
-        ////_characterController.enabled = true;
+
+        foreach (var rigidbody in ragdollRigidbodies)
+        {
+            rigidbody.isKinematic = true;
+        }
+
+        //Vector3 worldPosition = transform.position;
+
+        //playerRoot.transform.position = worldPosition;
+
+        //transform.localPosition = Vector3.zero;
+
+        animator.enabled = true;
+        playerMovement.enabled = true;
+        //_characterController.enabled = true;
     }
 
     private void EnableRagdoll()
