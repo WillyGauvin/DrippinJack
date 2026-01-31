@@ -3504,6 +3504,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d7b407a3595d1304dba0ec87f251bcbd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Ragdoll
+  armetureRoot: {fileID: 1489603323}
+  faceUpStandUpStateName: FaceUpStandUp
+  faceUpStandUpClipName: A_Player_Getup_B
+  faceDownStandUpStateName: FaceDownStandUp
+  faceDownStandUpClipName: A_Player_Getup_F
+  timeToResetBones: 0.5
   hipsBone: {fileID: 993221992}
 --- !u!95 &1409468061
 Animator:
@@ -3566,6 +3572,11 @@ Transform:
   - {fileID: 949578632}
   m_Father: {fileID: 1180618281}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!4 &1489603323 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4436805663696350335, guid: f202bfbe1ca74a840aeafef2b622d787, type: 3}
+  m_PrefabInstance: {fileID: 1753430794}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1493027188
 GameObject:
   m_ObjectHideFlags: 0
