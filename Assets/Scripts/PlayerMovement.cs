@@ -33,6 +33,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private PickUpController pickUpController;
 
     [SerializeField] private Rigidbody rb;
+    [SerializeField] private Transform cameraTransform;
 
     private bool isCarrying = false;
 
@@ -50,8 +51,11 @@ public class PlayerMovement : MonoBehaviour
     {
         PlayerController.OnToggleMovement += OnToggleMovement;
 
-        pickUpController.OnPickup += OnPickupItem;
-        pickUpController.OnDrop += OnDropItem;
+        if (pickUpController != null)
+        {
+            pickUpController.OnPickup += OnPickupItem;
+            pickUpController.OnDrop += OnDropItem;
+        }
 
         rb.isKinematic = false;
     }
@@ -60,8 +64,11 @@ public class PlayerMovement : MonoBehaviour
     {
         PlayerController.OnToggleMovement -= OnToggleMovement;
 
-        pickUpController.OnPickup -= OnPickupItem;
-        pickUpController.OnDrop -= OnDropItem;
+        if (pickUpController != null)
+        {
+            pickUpController.OnPickup -= OnPickupItem;
+            pickUpController.OnDrop -= OnDropItem;
+        }
 
         rb.isKinematic = true;
     }
@@ -101,8 +108,14 @@ public class PlayerMovement : MonoBehaviour
     {
         Vector2 input = PlayerController.Instance.moveInput;
 
-        Vector3 forward = orientation.forward;
-        Vector3 right = orientation.right;
+        Vector3 forward = cameraTransform.forward;
+        Vector3 right = cameraTransform.right;
+
+        forward.y = 0.0f;
+        right.y = 0.0f;
+
+        forward.Normalize();
+        right.Normalize();
 
         Vector3 velocity = rb.linearVelocity;
 
@@ -142,6 +155,8 @@ public class PlayerMovement : MonoBehaviour
 
     private void UpdateLean()
     {
+        if (pickUpController == null) return;
+
         if (!pickUpController.isHolding)
         {
             carryMomentum = 0.0f;
