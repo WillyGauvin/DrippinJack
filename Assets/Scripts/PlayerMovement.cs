@@ -21,6 +21,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float graceTimeBeforeDrop;
     [SerializeField] private float carryMomentumThreshold;
     private float carryMomentum;
+    public float CarryMomentum => carryMomentum;
     private float timeUntilDrop;
 
     private float leanForce;
