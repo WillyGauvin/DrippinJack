@@ -45,7 +45,7 @@ public class PickUpController : MonoBehaviour
 
         if(objectPlacement != null && heldObject != null)
         {   
-            Transform origin = this.transform;
+            Transform origin = orientation.transform;
 
             Vector3 toPodium = objectPlacement.transform.position - origin.position;
             float dist = toPodium.magnitude;
