@@ -1,5 +1,63 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &6961354635105257485
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5272459321439057205}
+  - component: {fileID: 5633311045297673444}
+  m_Layer: 0
+  m_Name: carryItem
+  m_TagString: Player
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5272459321439057205
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6961354635105257485}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.892, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4708610555781978366}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5633311045297673444
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6961354635105257485}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 58aec97947acd2e4e8e16da9ec71bc28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PickUpController
+  holdArea: {fileID: 7199614606638496409}
+  CarryLayer:
+    serializedVersion: 2
+    m_Bits: 4096
+  interact: {fileID: 1781555164194001046, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  isHolding: 0
+  maxSweat: 15
+  orientation: {fileID: 5337760577563017796}
+  facingDotThreshold: 0.3
+  minFacingDistance: 0.6
+  canPlaceObject: 0
+  objectPlacement: {fileID: 0}
+  pickUpRange: 1.5
+  pickUpForce: 150
 --- !u!1 &8408047751928275016
 GameObject:
   m_ObjectHideFlags: 0
@@ -45,15 +103,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f202bfbe1ca74a840aeafef2b622d787, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -3
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f202bfbe1ca74a840aeafef2b622d787, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f202bfbe1ca74a840aeafef2b622d787, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -9
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f202bfbe1ca74a840aeafef2b622d787, type: 3}
       propertyPath: m_LocalRotation.w
@@ -207,6 +265,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: NewPlayer
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: f202bfbe1ca74a840aeafef2b622d787, type: 3}
+      propertyPath: m_TagString
+      value: Player
+      objectReference: {fileID: 0}
     - target: {fileID: 1193340829816115258, guid: f202bfbe1ca74a840aeafef2b622d787, type: 3}
       propertyPath: m_Layer
       value: 14
@@ -303,6 +365,9 @@ PrefabInstance:
     - {fileID: 5866666021909216657, guid: f202bfbe1ca74a840aeafef2b622d787, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: f202bfbe1ca74a840aeafef2b622d787, type: 3}
+      insertIndex: 1
+      addedObject: {fileID: 5272459321439057205}
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: f202bfbe1ca74a840aeafef2b622d787, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5602420627792538256}
@@ -921,10 +986,10 @@ MonoBehaviour:
   carryMaxSpeed: 8
   carryFriction: 0.3
   carryReverseResistance: 0.5
-  graceTimeBeforeDrop: 0
-  carryMomentumThreshold: 0
-  orientation: {fileID: 0}
-  pickUpController: {fileID: 0}
+  graceTimeBeforeDrop: 3
+  carryMomentumThreshold: 0.9
+  orientation: {fileID: 5602420627792538256}
+  pickUpController: {fileID: 5633311045297673444}
   rb: {fileID: 3737546739490107425}
   cameraTransform: {fileID: 0}
 --- !u!136 &5786869375960030745
@@ -1355,6 +1420,11 @@ CharacterJoint:
 --- !u!4 &6396604781430350759 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2168394226173205682, guid: f202bfbe1ca74a840aeafef2b622d787, type: 3}
+  m_PrefabInstance: {fileID: 5103388885748514581}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &7199614606638496409 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2682116168970519948, guid: f202bfbe1ca74a840aeafef2b622d787, type: 3}
   m_PrefabInstance: {fileID: 5103388885748514581}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &7475478854842592719 stripped
