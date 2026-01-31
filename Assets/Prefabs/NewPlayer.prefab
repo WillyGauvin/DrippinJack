@@ -1432,13 +1432,14 @@ MonoBehaviour:
   rb: {fileID: 3737546739490107425}
   minRunAnimSpeed: 0.7
   maxSpeed: 5
-  leanAmount: 5
+  leanAmount: 8
   leanSmoothing: 5
   rightHandIK: {fileID: 6061154721096565534}
   leftHandIK: {fileID: 5171801492009891089}
   HandR_IKCurveName: EnableHandRIK
   HandL_IKCurveName: EnableHandLIK
   pickUpController: {fileID: 5633311045297673444}
+  playerMovement: {fileID: 4369488243040090670}
 --- !u!114 &6176917490806836718
 MonoBehaviour:
   m_ObjectHideFlags: 0
