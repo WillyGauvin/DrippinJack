@@ -24,26 +24,30 @@ public class PlayerMovement : MonoBehaviour
     [Header("References")]
     [SerializeField] private Transform orientation;
 
-    private Rigidbody rb;
+    [SerializeField] private Rigidbody rb;
 
     private bool isCarrying = false;
 
+    private void Awake()
+    {
+        rb.freezeRotation = true;
+    }
+
     private void Start()
     {
-        rb = GetComponent<Rigidbody>();
-        rb.freezeRotation = true;
-
         OnToggleMovement();
     }
 
     private void OnEnable()
     {
         PlayerController.OnToggleMovement += OnToggleMovement;
+        rb.isKinematic = false;
     }
 
     private void OnDisable()
     {
         PlayerController.OnToggleMovement -= OnToggleMovement;
+        rb.isKinematic = true;
     }
 
     private void OnToggleMovement()

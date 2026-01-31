@@ -26,6 +26,9 @@ public class Ragdoll : MonoBehaviour
     [SerializeField] private float timeToResetBones;
     private float elapsedResetBonesTime;
 
+    [SerializeField] private PlayerMovement playerMovement;
+    [SerializeField] private Transform playerPrefab;
+
 
 
     private Rigidbody[] ragdollRigidbodies;
@@ -122,6 +125,7 @@ public class Ragdoll : MonoBehaviour
         }
 
         animator.enabled = true;
+        playerMovement.enabled = true;
         //_characterController.enabled = true;
     }
 
@@ -133,6 +137,7 @@ public class Ragdoll : MonoBehaviour
         }
 
         animator.enabled = false;
+        playerMovement.enabled = false;
         //_characterController.enabled = false;
     }
 
@@ -225,14 +230,14 @@ public class Ragdoll : MonoBehaviour
         //MAKE SURE THIS IS THE PLAYER OBJECT TRANSFORM NOT THE PLAYEROBJECT
         transform.position = hipsBone.position;
 
-        Vector3 positionOffset = GetStandUpBoneTransforms()[0].Position;
+        //Vector3 positionOffset = GetStandUpBoneTransforms()[0].Position;
 
-        positionOffset = armetureRoot.TransformVector(positionOffset);
+        //positionOffset = armetureRoot.TransformVector(positionOffset);
 
-        positionOffset.y = 0f;
+        //positionOffset.y = 0f;
 
-        Quaternion yawOnly = Quaternion.Euler(0f, transform.eulerAngles.y, 0f);
-        positionOffset = yawOnly * positionOffset;
+        //Quaternion yawOnly = Quaternion.Euler(0f, transform.eulerAngles.y, 0f);
+        //positionOffset = yawOnly * positionOffset;
 
 
         if (Physics.Raycast(transform.position, Vector3.down, out RaycastHit hitInfo))
