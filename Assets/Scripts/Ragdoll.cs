@@ -1,3 +1,4 @@
+using Unity.Cinemachine;
 using UnityEngine;
 
 public class Ragdoll : MonoBehaviour
@@ -27,9 +28,7 @@ public class Ragdoll : MonoBehaviour
     private float elapsedResetBonesTime;
 
     [SerializeField] private PlayerMovement playerMovement;
-    [SerializeField] private Transform playerPrefab;
-
-
+    [SerializeField] private Transform playerRoot;
 
     private Rigidbody[] ragdollRigidbodies;
     private RagdollState currentState = RagdollState.Walking;
@@ -119,14 +118,47 @@ public class Ragdoll : MonoBehaviour
 
     private void DisableRagdoll()
     {
-        foreach (var rigidbody in ragdollRigidbodies)
-        {
-            rigidbody.isKinematic = true;
-        }
+        // Cache world transform
+        Transform ragdollTransform = transform;
+        Transform originalParent = ragdollTransform.parent;
+
+        Vector3 worldPos = ragdollTransform.position;
+        Quaternion worldRot = ragdollTransform.rotation;
+
+        // Detach ragdoll
+        ragdollTransform.SetParent(null, true);
+
+        // Move player root to ragdoll
+        playerRoot.position = worldPos;
+        playerRoot.rotation = Quaternion.Euler(0f, worldRot.eulerAngles.y, 0f);
+
+        // Reattach ragdoll
+        ragdollTransform.SetParent(playerRoot, true);
+
+        // Reset local space
+        ragdollTransform.localPosition = Vector3.zero;
+        ragdollTransform.localRotation = Quaternion.identity;
+
+        foreach (var rb in ragdollRigidbodies)
+            rb.isKinematic = true;
 
         animator.enabled = true;
         playerMovement.enabled = true;
-        //_characterController.enabled = true;
+
+        //foreach (var rigidbody in ragdollRigidbodies)
+        //{
+        //    rigidbody.isKinematic = true;
+        //}
+
+        //Vector3 worldPosition = transform.position;
+
+        //playerPrefab.transform.position = worldPosition;
+
+        //transform.localPosition = Vector3.zero; 
+
+        //animator.enabled = true;
+        //playerMovement.enabled = true;
+        ////_characterController.enabled = true;
     }
 
     private void EnableRagdoll()
