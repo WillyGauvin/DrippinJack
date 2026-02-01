@@ -13,6 +13,7 @@ public class CarryItem : MonoBehaviour
     [SerializeField] public GameObject brokenObject;
     public BoxCollider itemCollider;
     public bool isHeld = false;
+    public bool isBroken = false;
     private float linearSpeed;
     public Rigidbody rb;
 
@@ -55,6 +56,7 @@ public class CarryItem : MonoBehaviour
         intactObject.SetActive(false);
         brokenObject.SetActive(true);
         itemCollider.enabled = false;
+        isBroken = true;
     }
 
     void OnCollisionEnter(Collision collider)
@@ -65,19 +67,14 @@ public class CarryItem : MonoBehaviour
             health -= 1;
         }
 
-        linearSpeed = rb.linearVelocity.magnitude;
-        Debug.Log(linearSpeed + " linearspeed");
+        linearSpeed = collider.relativeVelocity.magnitude;
         // wall
         
         
         if(collider.gameObject.layer == 15)
         {
-            if(!isHeld)
-            {
-                health -=1;
-            }
 
-            if(linearSpeed > 0.5f)
+            if(linearSpeed > 2f)
             {
                 health -=1;
             }
