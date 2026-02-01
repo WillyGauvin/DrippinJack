@@ -18,6 +18,8 @@ public class ThirdPersonCamera : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (rb.isKinematic) return;
+
         Vector2 moveInput = PlayerController.Instance.moveInput;
 
         float horizontalInput = moveInput.x;

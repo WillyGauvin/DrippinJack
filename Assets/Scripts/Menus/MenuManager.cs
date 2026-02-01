@@ -1,18 +1,21 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 
 public class MenuManager : MonoBehaviour
 {
     public static MenuManager Instance { get; private set; }
 
-    [SerializeField] GameObject pauseMenu;
+    [SerializeField] private GameObject pauseMenu;
 
     private void Awake()
     {
         if (Instance == null)
         {
             Instance = this;
+            DontDestroyOnLoad(gameObject);
         }
+        pauseMenu.SetActive(false);
     }
     private void OnEnable()
     {
@@ -28,6 +31,11 @@ public class MenuManager : MonoBehaviour
     {
         if (scene.buildIndex > 1)
             Resume();
+
+        if (EventSystem.current == null)
+        {
+            Debug.LogError("No eventsystem active in scene");
+        }
     }
 
     public void Resume()

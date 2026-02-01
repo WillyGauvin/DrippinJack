@@ -28,7 +28,6 @@ public class Ragdoll : MonoBehaviour
     private float elapsedResetBonesTime;
 
     [SerializeField] private PlayerMovement playerMovement;
-    [SerializeField] private Transform playerRoot;
 
     private Rigidbody[] ragdollRigidbodies;
     private RagdollState currentState = RagdollState.Walking;
@@ -41,6 +40,8 @@ public class Ragdoll : MonoBehaviour
     private BoneTransform[] ragdollBoneTransforms;
     private Transform[] bones;
     private bool isFacingUp;
+
+    [SerializeField] private CinemachineCamera ragdollCamera;
 
     void Awake()
     {
@@ -118,47 +119,14 @@ public class Ragdoll : MonoBehaviour
 
     private void DisableRagdoll()
     {
-        //// Cache world transform
-        //Transform ragdollTransform = transform;
-        //Transform originalParent = ragdollTransform.parent;
-
-        //Vector3 worldPos = ragdollTransform.position;
-        //Quaternion worldRot = ragdollTransform.rotation;
-
-        //// Detach ragdoll
-        //ragdollTransform.SetParent(null, true);
-
-        //// Move player root to ragdoll
-        //playerRoot.position = worldPos;
-        //playerRoot.rotation = Quaternion.Euler(0f, worldRot.eulerAngles.y, 0f);
-
-        //// Reattach ragdoll
-        //ragdollTransform.SetParent(playerRoot, true);
-
-        //// Reset local space
-        //ragdollTransform.localPosition = Vector3.zero;
-        //ragdollTransform.localRotation = Quaternion.identity;
-
-        //foreach (var rb in ragdollRigidbodies)
-        //    rb.isKinematic = true;
-
-        //animator.enabled = true;
-        //playerMovement.enabled = true;
-
         foreach (var rigidbody in ragdollRigidbodies)
         {
             rigidbody.isKinematic = true;
         }
 
-        //Vector3 worldPosition = transform.position;
-
-        //playerRoot.transform.position = worldPosition;
-
-        //transform.localPosition = Vector3.zero;
-
         animator.enabled = true;
         playerMovement.enabled = true;
-        //_characterController.enabled = true;
+        ragdollCamera.Priority = 0;
     }
 
     private void EnableRagdoll()
@@ -170,7 +138,7 @@ public class Ragdoll : MonoBehaviour
 
         animator.enabled = false;
         playerMovement.enabled = false;
-        //_characterController.enabled = false;
+        ragdollCamera.Priority = 2;
     }
 
     private void WalkingBehaviour()
@@ -259,18 +227,7 @@ public class Ragdoll : MonoBehaviour
     {
         Vector3 originalHipsPosition = hipsBone.position;
         
-        //MAKE SURE THIS IS THE PLAYER OBJECT TRANSFORM NOT THE PLAYEROBJECT
         transform.position = hipsBone.position;
-
-        //Vector3 positionOffset = GetStandUpBoneTransforms()[0].Position;
-
-        //positionOffset = armetureRoot.TransformVector(positionOffset);
-
-        //positionOffset.y = 0f;
-
-        //Quaternion yawOnly = Quaternion.Euler(0f, transform.eulerAngles.y, 0f);
-        //positionOffset = yawOnly * positionOffset;
-
 
         if (Physics.Raycast(transform.position, Vector3.down, out RaycastHit hitInfo))
         {
@@ -298,7 +255,6 @@ public class Ragdoll : MonoBehaviour
         {
             if (clip.name == clipName)
             {
-                //MAX SURE GAMEOBJECT MEANS THE PLAYER OBJECT NOT THE PLAYERPREFAB
                 clip.SampleAnimation(gameObject, 0);
                 PopulateBoneTransforms(boneTransforms);
                 break;
