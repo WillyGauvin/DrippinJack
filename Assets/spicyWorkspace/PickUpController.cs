@@ -119,7 +119,6 @@ public class PickUpController : MonoBehaviour
                 heldItem = null;
                 isHolding = false;
                 objectPlacement.SetActive(false);
-                objectPlacement = null;
 
                 OnDrop?.Invoke();
             }     
