@@ -1,6 +1,8 @@
 using System;
 using UnityEngine;
 
+[DefaultExecutionOrder(-50)]
+
 public class PickUpController : MonoBehaviour
 {
     public static PickUpController Instance { get; private set; }

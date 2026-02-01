@@ -1,7 +1,6 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.Windows;
 
 [DefaultExecutionOrder(-100)]
 public class PlayerController : MonoBehaviour
