@@ -31,61 +31,37 @@ public class PlayerMovement : MonoBehaviour
 
     [Header("References")]
     [SerializeField] private Transform orientation;
-    [SerializeField] private PickUpController pickUpController;
 
     [SerializeField] private Rigidbody rb;
     [SerializeField] private Transform cameraTransform;
 
-    private bool isCarrying = false;
-
     private void Awake()
     {
         rb.freezeRotation = true;
-    }
-
-    private void Start()
-    {
-        OnToggleMovement();
+        OnDropItem();
     }
 
     private void OnEnable()
     {
-        PlayerController.OnToggleMovement += OnToggleMovement;
+        PickUpController.Instance.OnPickup += OnPickupItem;
+        PickUpController.Instance.OnDrop += OnDropItem;
 
-        if (pickUpController != null)
-        {
-            pickUpController.OnPickup += OnPickupItem;
-            pickUpController.OnDrop += OnDropItem;
-        }
 
         rb.isKinematic = false;
     }
 
     private void OnDisable()
     {
-        PlayerController.OnToggleMovement -= OnToggleMovement;
-
-        if (pickUpController != null)
-        {
-            pickUpController.OnPickup -= OnPickupItem;
-            pickUpController.OnDrop -= OnDropItem;
-        }
+        PickUpController.Instance.OnPickup -= OnPickupItem;
+        PickUpController.Instance.OnDrop -= OnDropItem;
 
         rb.isKinematic = true;
     }
 
-    private void OnToggleMovement()
-    {
-        isCarrying = !isCarrying;
-
-        if (isCarrying)
-            OnPickupItem();
-        else
-            OnDropItem();
-    }
-
     public void OnPickupItem()
     {
+        Debug.Log("Toggled Controls to item");
+
         leanForce = carryLeanForce;
         maxSpeed = carryMaxSpeed;
         friction = carryFriction;
@@ -94,6 +70,8 @@ public class PlayerMovement : MonoBehaviour
 
     public void OnDropItem()
     {
+        Debug.Log("Toggled Controls to regular");
+
         leanForce = regularLeanForce;
         maxSpeed = regularMaxSpeed;
         friction = regularFriction;
@@ -156,9 +134,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void UpdateLean()
     {
-        if (pickUpController == null) return;
-
-        if (!pickUpController.isHolding)
+        if (!PickUpController.Instance.isHolding)
         {
             carryMomentum = 0.0f;
             timeUntilDrop = 0.0f;
@@ -175,7 +151,7 @@ public class PlayerMovement : MonoBehaviour
 
             if (timeUntilDrop >= graceTimeBeforeDrop)
             {
-                pickUpController.DropObject();
+                PickUpController.Instance.DropObject();
             }
         }
     }
