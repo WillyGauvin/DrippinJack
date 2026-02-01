@@ -12,6 +12,7 @@ public class DropOffPoint : MonoBehaviour
         placementOutline.SetActive(false);
     }
 
+
     private void OnTriggerEnter(Collider player)
     {   
         if(player.gameObject.tag == "Player")
@@ -39,6 +40,5 @@ public class DropOffPoint : MonoBehaviour
             DeactivateHighlight();
         }
     }
-
 
 }

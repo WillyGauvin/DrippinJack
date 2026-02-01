@@ -103,10 +103,11 @@ public class CarryItem : MonoBehaviour
     {
         if (!isHeld) return;
         isHeld = false;
-
+        Vector3 playerForward = PickUpController.Instance.transform.forward;
         transform.parent = null;
 
         rb.isKinematic = false;
+        rb.linearVelocity += playerForward * 8f;
     }
 
     public void Place(Vector3 position)
@@ -119,6 +120,7 @@ public class CarryItem : MonoBehaviour
         transform.position = position;
 
         rb.isKinematic = false;
+        
     }
 
 
