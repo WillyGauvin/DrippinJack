@@ -32,13 +32,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2964024458021853059}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.1508642, y: 0.0000000014116706, z: -2.1543438e-10, w: 0.98855454}
+  m_LocalRotation: {x: 0.150864, y: 0, z: 0, w: 0.98855454}
   m_LocalPosition: {x: -4, y: 1.25, z: -13}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 17.354, y: 0, z: 0}
 --- !u!114 &2024067781870483618
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -52,8 +52,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCamera
   Priority:
-    Enabled: 0
-    m_Value: 0
+    Enabled: 1
+    m_Value: 1
   OutputChannel: 1
   StandbyUpdate: 2
   m_StreamingVersion: 20241001
@@ -255,9 +255,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 99671154ce92d084e8ebfd619cdf5109, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThirdPersonCamera
-  orientation: {fileID: 0}
-  player: {fileID: 0}
-  playerObject: {fileID: 0}
   rb: {fileID: 0}
   rotationSpeed: 7
 --- !u!114 &6338917980841907117
@@ -277,7 +274,7 @@ MonoBehaviour:
     Enabled: 1
     ObstacleLayers:
       serializedVersion: 2
-      m_Bits: 32768
+      m_Bits: 98304
     UseFollowTarget:
       Enabled: 0
       YOffset: 0
@@ -304,7 +301,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineDeoccluder
   CollideAgainst:
     serializedVersion: 2
-    m_Bits: 32768
+    m_Bits: 98304
   IgnoreTag: Player
   TransparentLayers:
     serializedVersion: 2

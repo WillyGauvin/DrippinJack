@@ -347,15 +347,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f202bfbe1ca74a840aeafef2b622d787, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: -3
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f202bfbe1ca74a840aeafef2b622d787, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0
+      value: -1
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f202bfbe1ca74a840aeafef2b622d787, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: -9
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f202bfbe1ca74a840aeafef2b622d787, type: 3}
       propertyPath: m_LocalRotation.w
@@ -643,6 +643,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f202bfbe1ca74a840aeafef2b622d787, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6578758218237694350}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f202bfbe1ca74a840aeafef2b622d787, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2129290117954872712}
     - targetCorrespondingSourceObject: {fileID: 3256684802130647663, guid: f202bfbe1ca74a840aeafef2b622d787, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1340767861135454526}
@@ -1340,6 +1343,7 @@ MonoBehaviour:
   playerMovement: {fileID: 4369488243040090670}
   playerRoot: {fileID: 0}
   hipsBone: {fileID: 6396604781430350759}
+  ragdollCamera: {fileID: 0}
 --- !u!54 &3737546739490107425
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1530,6 +1534,23 @@ MonoBehaviour:
   - {fileID: 6708558198958342413}
   - {fileID: 7290355174477666388}
   - {fileID: 8959208047413317772}
+--- !u!114 &2129290117954872712
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5337760577563017796}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b80a32e9f5d8944409ad9d8d31109e95, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CollisionComponent
+  collisionLayers:
+    serializedVersion: 2
+    m_Bits: 32768
+  minimumImpactSpeed: 2
+  ragDoll: {fileID: 7497302105461997068}
 --- !u!1 &5357874967819582093 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -8320365392235035240, guid: f202bfbe1ca74a840aeafef2b622d787, type: 3}
