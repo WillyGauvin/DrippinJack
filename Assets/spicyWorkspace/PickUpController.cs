@@ -15,6 +15,7 @@ public class PickUpController : MonoBehaviour
     private CarryItem heldCarryItem;
     public GameObject orientation;
 
+
     [Header("Placement Settings")]
     private float dot;
     private Vector3 dirToPodium;
@@ -38,7 +39,7 @@ public class PickUpController : MonoBehaviour
         // {
         //     MoveObject();
         // }
-        // Debug.DrawRay(orientation.transform.position + (Vector3.up * 0.75f), orientation.transform.forward, Color.red );
+        Debug.DrawRay(orientation.transform.position + (Vector3.up * 1.2f), orientation.transform.forward, Color.red );
         if(objectPlacement != null && heldObject != null)
         {   
             Transform origin = orientation.transform;
@@ -70,6 +71,8 @@ public class PickUpController : MonoBehaviour
 
     }
 
+
+
     void FixedUpdate()
     {
         if(isHolding)
@@ -93,7 +96,7 @@ public class PickUpController : MonoBehaviour
 
             heldObjectRb.useGravity = false;
             
-            heldObjectRb.linearDamping = 10;
+            heldObjectRb.linearDamping = 5;
             heldObjectRb.constraints = RigidbodyConstraints.FreezeRotation;
 
 
@@ -110,10 +113,14 @@ public class PickUpController : MonoBehaviour
     {
         heldObjectRb.transform.position = Vector3.Lerp(
             heldObjectRb.transform.position,
-            holdArea.position,
+            holdArea.position + (Vector3.right * 0.2f),
             15 * Time.deltaTime
         );
         heldObject.transform.rotation = Quaternion.Euler(0f,0f,0f);
+        if(canPlaceObject)
+        {
+            objectPlacement.SetActive(true);
+        }
 
 
     }
@@ -127,11 +134,13 @@ public class PickUpController : MonoBehaviour
             {   
                 Debug.Log("Placing Object");
                 heldObjectRb.useGravity = true;
-                heldObjectRb.linearDamping = 1;
+                heldObjectRb.linearDamping = 10;
                 heldObjectRb.constraints = RigidbodyConstraints.None;
                 heldObjectRb.transform.position = objectPlacement.transform.position;
                 heldObjectRb.transform.parent = null;
                 heldObject.GetComponent<CarryItem>().isHeld = false;
+                heldObject.transform.position = objectPlacement.transform.position;
+                // heldObjectRb.transform.
 
 
                 heldObject = null;
@@ -165,7 +174,7 @@ public class PickUpController : MonoBehaviour
         {
             RaycastHit hit;
             // if(Physics.SphereCast(orientation.transform.position, 0.8f, orientation.transform.forward,  out hit, pickUpRange, CarryLayer))
-            if(Physics.Raycast(orientation.transform.position + (Vector3.up * 0.75f) , orientation.transform.forward,  out hit, pickUpRange, CarryLayer))
+            if(Physics.Raycast(orientation.transform.position + (Vector3.up * 1.2f) , orientation.transform.forward,  out hit, pickUpRange, CarryLayer))
             {   
                 PickUpObject(hit.transform.gameObject);
                 Debug.Log("Picked up");
