@@ -511,11 +511,6 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 2097247643800700952, guid: ca29d53630518eb47bbd4905c30f2906, type: 3}
---- !u!4 &159453642 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 7199614606638496409, guid: 9b13ef72187d03f48895e461cc4a628f, type: 3}
-  m_PrefabInstance: {fileID: 449185001}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &169225593
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1317,10 +1312,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: NewPlayer
       objectReference: {fileID: 0}
-    - target: {fileID: 5633311045297673444, guid: 9b13ef72187d03f48895e461cc4a628f, type: 3}
-      propertyPath: holdArea
-      value: 
-      objectReference: {fileID: 159453642}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
