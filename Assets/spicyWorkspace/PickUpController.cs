@@ -92,11 +92,13 @@ public class PickUpController : MonoBehaviour
             heldCarryItem = pickObj.GetComponent<CarryItem>();
 
             heldObjectRb.useGravity = false;
+            
             heldObjectRb.linearDamping = 10;
             heldObjectRb.constraints = RigidbodyConstraints.FreezeRotation;
 
 
             heldObjectRb.transform.parent = holdArea;
+            heldObject.transform.rotation = Quaternion.Euler(0f,0f,0f);
             heldCarryItem.isHeld = true;
             isHolding = true;
 
@@ -111,6 +113,8 @@ public class PickUpController : MonoBehaviour
             holdArea.position,
             15 * Time.deltaTime
         );
+        heldObject.transform.rotation = Quaternion.Euler(0f,0f,0f);
+
 
     }
 

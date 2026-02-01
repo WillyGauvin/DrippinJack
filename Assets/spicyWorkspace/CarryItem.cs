@@ -1,3 +1,4 @@
+using NUnit.Framework;
 using UnityEngine;
 
 public class CarryItem : MonoBehaviour
@@ -12,7 +13,7 @@ public class CarryItem : MonoBehaviour
     [SerializeField] public GameObject brokenObject;
     public BoxCollider itemCollider;
     public bool isHeld = false;
-    private float speed;
+    private float linearSpeed;
     public Rigidbody rb;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -63,15 +64,26 @@ public class CarryItem : MonoBehaviour
         {
             health -= 1;
         }
+
+        linearSpeed = rb.linearVelocity.magnitude;
+        Debug.Log(linearSpeed + " linearspeed");
         // wall
+        
+        
         if(collider.gameObject.layer == 15)
         {
-            speed = rb.linearVelocity.sqrMagnitude;
-            if(speed > 2)
+            if(!isHeld)
+            {
+                health -=1;
+            }
+
+            if(linearSpeed > 0.5f)
             {
                 health -=1;
             }
         }
     }
+
+
 
 }
