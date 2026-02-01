@@ -27,7 +27,6 @@ public class PickUpController : MonoBehaviour
 
     [Header("Physics Settings")]
     [SerializeField] private float pickUpRange = 5f;
-    [SerializeField] private float pickUpForce = 150f;
     public Action OnDrop;
     public Action OnPickup;
    
@@ -60,7 +59,7 @@ public class PickUpController : MonoBehaviour
             }
             else
             {
-                dot = 1f; // degenerate case: treat as facing
+                dot = 1f; 
             }
             canPlaceObject = dist <= minFacingDistance || dot >= facingDotThreshold;
         }
@@ -110,7 +109,8 @@ public class PickUpController : MonoBehaviour
     }
 
     void MoveObject()
-    {
+    {   
+        if(heldObject == null) return;
         heldObjectRb.transform.position = Vector3.Lerp(
             heldObjectRb.transform.position,
             holdArea.position + (Vector3.right * 0.2f),
@@ -134,7 +134,7 @@ public class PickUpController : MonoBehaviour
             {   
                 Debug.Log("Placing Object");
                 heldObjectRb.useGravity = true;
-                heldObjectRb.linearDamping = 10;
+                heldObjectRb.linearDamping = 1;
                 heldObjectRb.constraints = RigidbodyConstraints.None;
                 heldObjectRb.transform.position = objectPlacement.transform.position;
                 heldObjectRb.transform.parent = null;
@@ -145,6 +145,8 @@ public class PickUpController : MonoBehaviour
 
                 heldObject = null;
                 isHolding = false;
+                objectPlacement.SetActive(false);
+                objectPlacement = null;
 
                 OnDrop?.Invoke();
             }     
@@ -162,6 +164,8 @@ public class PickUpController : MonoBehaviour
         heldObjectRb.transform.parent = null;
         heldObject = null;
         isHolding = false;
+        objectPlacement.SetActive(false);
+        objectPlacement = null;
 
         OnDrop?.Invoke();
     }
