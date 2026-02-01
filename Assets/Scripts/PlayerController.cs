@@ -19,12 +19,15 @@ public class PlayerController : MonoBehaviour
     private Action<InputAction.CallbackContext> moveInputCallback;
     private Action<InputAction.CallbackContext> moveInputCancelledCallback;
 
+    private Action<InputAction.CallbackContext> interactCallback;
+
     private Action<InputAction.CallbackContext> toggleMovementCallback;
     private Action<InputAction.CallbackContext> pauseCallback;
 
     public Vector2 moveInput = Vector2.zero;
 
     public static event Action OnToggleMovement;
+    public static event Action OnInteract;
 
     [SerializeField] private Ragdoll ragdoll;
 
@@ -39,6 +42,7 @@ public class PlayerController : MonoBehaviour
         moveInputCancelledCallback = ctx => SetInput(Vector2.zero);
         toggleMovementCallback = ctx => ToggleMovement();
         pauseCallback = ctx => PauseGame();
+        interactCallback = ctx => Interact();
     }
 
     private void OnEnable()
@@ -48,6 +52,7 @@ public class PlayerController : MonoBehaviour
         m_controller.Player.Carry.performed += toggleMovementCallback;
         m_controller.Player.RagDoll.performed += ToggleRagDoll;
         m_controller.Player.Pause.performed += pauseCallback;
+        m_controller.Player.Interact.performed += interactCallback;
     }
 
     private void OnDisable()
@@ -57,6 +62,7 @@ public class PlayerController : MonoBehaviour
         m_controller.Player.Carry.performed -= toggleMovementCallback;
         m_controller.Player.RagDoll.performed -= ToggleRagDoll;
         m_controller.Player.Pause.performed -= pauseCallback;
+        m_controller.Player.Interact.performed -= interactCallback;
     }
 
     private void OnDestroy()
@@ -104,5 +110,10 @@ public class PlayerController : MonoBehaviour
     {
         if (MenuManager.Instance != null)
             MenuManager.Instance.Pause();
+    }
+
+    private void Interact()
+    {
+        OnInteract?.Invoke();
     }
 }

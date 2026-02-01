@@ -37,7 +37,6 @@ public class CollisionComponent : MonoBehaviour
 
 
 #if UNITY_EDITOR
-        Debug.Log("Impact Speed: " + impactSpeed);
         HitList newList = new HitList();
         newList.Position = collision.contacts[0].point;
         newList.Direction = normal * impactSpeed;
@@ -45,7 +44,10 @@ public class CollisionComponent : MonoBehaviour
 #endif
 
         if (impactSpeed >= minimumImpactSpeed)
+        {
             ragDoll.TriggerRagdoll(normal * impactSpeed, collision.contacts[0].point);
+            PickUpController.Instance.DropObject();
+        }
     }
 
     private void Update()

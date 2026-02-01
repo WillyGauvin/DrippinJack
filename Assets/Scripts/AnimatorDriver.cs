@@ -24,7 +24,6 @@ public class AnimatorDriver : MonoBehaviour
     float leanValue;
 
     [Header("References")]
-    [SerializeField] private PickUpController pickUpController;
     [SerializeField] private PlayerMovement playerMovement;
 
 
@@ -35,8 +34,7 @@ public class AnimatorDriver : MonoBehaviour
 
     void Update()
     {
-
-        animator.SetBool("bIsCarrying", pickUpController.isHolding);
+        animator.SetBool("bIsCarrying", PickUpController.Instance.isHolding);
 
         animator.SetFloat("MomentumLean", playerMovement.CarryMomentum);
 

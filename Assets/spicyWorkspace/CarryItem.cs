@@ -1,4 +1,3 @@
-using NUnit.Framework;
 using UnityEngine;
 
 public class CarryItem : MonoBehaviour
@@ -8,21 +7,34 @@ public class CarryItem : MonoBehaviour
     public float wetMeterCounter = 0;
     private float health = 1;
 
+    public float Health
+    {
+        get {  return health; }
+        private set 
+        {
+            if (value != health)
+            {
+                health = value;
+                if (health <= 0)
+                {
+                    BreakObject();
+                }
+            }
+        }
+    }
+
     [Header("Item States")]
     [SerializeField] public GameObject intactObject;
     [SerializeField] public GameObject brokenObject;
+
+    [Header("Layers")]
+    [SerializeField] private LayerMask groundLayer;
+    [SerializeField] private LayerMask wallLayer;
+
     public BoxCollider itemCollider;
     public bool isHeld = false;
     public bool isBroken = false;
-    private float linearSpeed;
     public Rigidbody rb;
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
 
     private void Awake()
     {
@@ -33,10 +45,6 @@ public class CarryItem : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(health == 0)
-        {
-            BreakObject();
-        }
         if(isHeld)
         {
             wetMeterCounter += Time.deltaTime;
@@ -61,24 +69,56 @@ public class CarryItem : MonoBehaviour
 
     void OnCollisionEnter(Collision collider)
     {      
-        //floor
-        if(collider.gameObject.layer == 16)
+        //floor 16
+        if(((1 << collider.gameObject.layer) & groundLayer.value) != 0)
         {
-            health -= 1;
+            Health -= 1;
         }
 
-        linearSpeed = collider.relativeVelocity.magnitude;
-        // wall
-        
-        
-        if(collider.gameObject.layer == 15)
+        // wall 15
+        if(((1 << collider.gameObject.layer) & wallLayer.value) != 0)
         {
-
-            if(linearSpeed > 2f)
+            float linearSpeed = collider.relativeVelocity.magnitude;
+            if (linearSpeed > 2f)
             {
-                health -=1;
+                Health -= 1;
             }
         }
+    }
+
+    public void Hold(Transform parent)
+    {
+        isHeld = true;
+
+        rb.isKinematic = true;
+
+        transform.parent = parent;
+
+        transform.localPosition = Vector3.zero;
+        transform.localRotation = Quaternion.identity;
+
+    }
+
+    public void Drop()
+    {
+        if (!isHeld) return;
+        isHeld = false;
+
+        transform.parent = null;
+
+        rb.isKinematic = false;
+    }
+
+    public void Place(Vector3 position)
+    {
+        if (!isHeld) return;
+        isHeld = false;
+
+        transform.parent = null;
+
+        transform.position = position;
+
+        rb.isKinematic = false;
     }
 
 

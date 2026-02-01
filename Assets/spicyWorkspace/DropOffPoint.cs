@@ -5,49 +5,18 @@ public class DropOffPoint : MonoBehaviour
 {   
 
     [Header ("Dropoff Variables")]
-
     [SerializeField] public GameObject placementOutline;
-    private PickUpController pickUpController;
-    // private Transform playerPosition;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-    void OnAwake()
+    private void Awake()
     {
         placementOutline.SetActive(false);
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-    void FixedUpdate()
-    {
-        // if(pickUpController.canPlaceObject && pickUpController.isHolding)
-        // {   
-            
-        //     ActivateHighlight();
-        // }
-        // else
-        // {
-        //     DeactivateHighlight();
-        // }
-    }
-
     private void OnTriggerEnter(Collider player)
     {   
-
         if(player.gameObject.tag == "Player")
         {   
-
-            pickUpController = player.GetComponentInChildren<PickUpController>();        
-            pickUpController.objectPlacement = placementOutline;
-            
-
+            PickUpController.Instance.objectPlacement = placementOutline;
         }
     }
 
@@ -66,12 +35,8 @@ public class DropOffPoint : MonoBehaviour
     {   
         if(player.gameObject.tag == "Player")
         {
-            
-            pickUpController.objectPlacement = null;
-            pickUpController = null;
+            PickUpController.Instance.objectPlacement = null;
             DeactivateHighlight();
-            
-            
         }
     }
 
