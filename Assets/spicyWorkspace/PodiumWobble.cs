@@ -62,7 +62,7 @@ public class PodiumWobble : MonoBehaviour
     {
         Quaternion baseRot = podiumObject.transform.localRotation;
 
-        // Derive a proper tilt axis
+        
         Vector3 localNormal = podiumObject.transform.InverseTransformDirection(collisionNormal);
         Vector3 planar = new Vector3(localNormal.x, 0f, localNormal.z).normalized;
         Vector3 axis = Vector3.Cross(Vector3.up, planar).normalized;
@@ -89,32 +89,6 @@ public class PodiumWobble : MonoBehaviour
 
         podiumObject.transform.localRotation = baseRot;
     }
-
-    // IEnumerator WobblePodiumCoroutine(Vector3 collisionNormal, float force)
-    // {
-    //     Vector3 originalRotation = podiumObject.transform.eulerAngles;
-    //     Vector3 targetRotation = originalRotation + collisionNormal * force;
-    //     float elapsedTime = 0f;
-    //     float duration =force * 2f;
-
-    //     while (elapsedTime < duration)
-    //     {
-    //         podiumObject.transform.eulerAngles = Vector3.Lerp(originalRotation, targetRotation, (elapsedTime / duration));
-    //         elapsedTime += Time.deltaTime;
-    //         Debug.Log("Wobbling...");
-    //         yield return null;
-    //     }
-
-    //     while (elapsedTime > 0f)
-    //     {
-    //         podiumObject.transform.eulerAngles = Vector3.Lerp(originalRotation, -targetRotation, (elapsedTime / duration));
-    //         elapsedTime -= Time.deltaTime;
-    //         Debug.Log("Wobbling Back...");
-    //         yield return null;
-    //     }
-    //     podiumObject.transform.eulerAngles = originalRotation;
-    //     yield return null;
-    // }
 
 
     
