@@ -36,6 +36,8 @@ public class MenuManager : MonoBehaviour
         {
             Debug.LogError("No eventsystem active in scene");
         }
+
+        pauseMenu.SetActive(false);
     }
 
     public void Resume()
