@@ -1719,10 +1719,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4773696981543621715, guid: 9b13ef72187d03f48895e461cc4a628f, type: 3}
-      propertyPath: m_UpdateWhenOffscreen
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 5337760577563017796, guid: 9b13ef72187d03f48895e461cc4a628f, type: 3}
       propertyPath: m_Name
       value: NewPlayer
@@ -1732,13 +1728,9 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2029507827}
     m_RemovedComponents: []
-    m_RemovedGameObjects:
-    - {fileID: 6961354635105257485, guid: 9b13ef72187d03f48895e461cc4a628f, type: 3}
+    m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 5337760577563017796, guid: 9b13ef72187d03f48895e461cc4a628f, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1224722192}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9b13ef72187d03f48895e461cc4a628f, type: 3}
 --- !u!4 &1034528718 stripped
 Transform:
@@ -1755,7 +1747,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7497302105461997068, guid: 9b13ef72187d03f48895e461cc4a628f, type: 3}
   m_PrefabInstance: {fileID: 1034528717}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1224722184}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d7b407a3595d1304dba0ec87f251bcbd, type: 3}
@@ -2079,33 +2071,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1224722184 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5337760577563017796, guid: 9b13ef72187d03f48895e461cc4a628f, type: 3}
-  m_PrefabInstance: {fileID: 1034528717}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1224722192
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1224722184}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 58aec97947acd2e4e8e16da9ec71bc28, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PickUpController
-  holdArea: {fileID: 1409597650}
-  CarryLayer:
-    serializedVersion: 2
-    m_Bits: 4096
-  isHolding: 0
-  maxSweat: 15
-  pickUpRange: 1.5
-  facingDotThreshold: 0.3
-  minFacingDistance: 0.6
-  objectPlacement: {fileID: 0}
 --- !u!1 &1256604917
 GameObject:
   m_ObjectHideFlags: 0
@@ -2388,11 +2353,6 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
---- !u!4 &1409597650 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 7199614606638496409, guid: 9b13ef72187d03f48895e461cc4a628f, type: 3}
-  m_PrefabInstance: {fileID: 1034528717}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1418553570
 PrefabInstance:
   m_ObjectHideFlags: 0

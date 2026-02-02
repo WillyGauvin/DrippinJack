@@ -62,8 +62,6 @@ public class PickUpController : MonoBehaviour
             {
                 outline.enabled = canPlaceObject;
                 objectPlacement.SetActive(false);
-
-            
             }
         }
         else

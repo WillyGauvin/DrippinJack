@@ -195,64 +195,6 @@ MonoBehaviour:
       z: 1
     m_MaintainPositionOffset: 0
     m_MaintainRotationOffset: 0
---- !u!1 &6961354635105257485
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 5272459321439057205}
-  - component: {fileID: 5633311045297673444}
-  m_Layer: 0
-  m_Name: carryItem
-  m_TagString: Player
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &5272459321439057205
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6961354635105257485}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.892, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 4708610555781978366}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &5633311045297673444
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6961354635105257485}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 58aec97947acd2e4e8e16da9ec71bc28, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PickUpController
-  holdArea: {fileID: 7199614606638496409}
-  CarryLayer:
-    serializedVersion: 2
-    m_Bits: 4096
-  interact: {fileID: 1781555164194001046, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  isHolding: 0
-  maxSweat: 15
-  orientation: {fileID: 5337760577563017796}
-  facingDotThreshold: 0.3
-  minFacingDistance: 0.6
-  canPlaceObject: 0
-  objectPlacement: {fileID: 0}
-  pickUpRange: 1.5
-  pickUpForce: 150
 --- !u!1 &8408047751928275016
 GameObject:
   m_ObjectHideFlags: 0
@@ -347,7 +289,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f202bfbe1ca74a840aeafef2b622d787, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -3
+      value: -5
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f202bfbe1ca74a840aeafef2b622d787, type: 3}
       propertyPath: m_LocalPosition.y
@@ -501,6 +443,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 14
       objectReference: {fileID: 0}
+    - target: {fileID: 355068845250341702, guid: f202bfbe1ca74a840aeafef2b622d787, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 644409289454499992, guid: f202bfbe1ca74a840aeafef2b622d787, type: 3}
       propertyPath: m_Layer
       value: 14
@@ -508,6 +454,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: f202bfbe1ca74a840aeafef2b622d787, type: 3}
       propertyPath: m_Name
       value: NewPlayer
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: f202bfbe1ca74a840aeafef2b622d787, type: 3}
+      propertyPath: m_Layer
+      value: 13
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: f202bfbe1ca74a840aeafef2b622d787, type: 3}
       propertyPath: m_TagString
@@ -610,9 +560,6 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: f202bfbe1ca74a840aeafef2b622d787, type: 3}
-      insertIndex: 1
-      addedObject: {fileID: 5272459321439057205}
-    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: f202bfbe1ca74a840aeafef2b622d787, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5602420627792538256}
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: f202bfbe1ca74a840aeafef2b622d787, type: 3}
@@ -646,6 +593,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f202bfbe1ca74a840aeafef2b622d787, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2129290117954872712}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f202bfbe1ca74a840aeafef2b622d787, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 941174050074483496}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f202bfbe1ca74a840aeafef2b622d787, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8553728908363124311}
     - targetCorrespondingSourceObject: {fileID: 3256684802130647663, guid: f202bfbe1ca74a840aeafef2b622d787, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1340767861135454526}
@@ -1341,7 +1294,6 @@ MonoBehaviour:
   faceDownStandUpClipName: A_Player_Getup_F
   timeToResetBones: 0.5
   playerMovement: {fileID: 4369488243040090670}
-  playerRoot: {fileID: 0}
   hipsBone: {fileID: 6396604781430350759}
   ragdollCamera: {fileID: 0}
 --- !u!54 &3737546739490107425
@@ -1391,10 +1343,13 @@ MonoBehaviour:
   carryMaxSpeed: 8
   carryFriction: 0.3
   carryReverseResistance: 0.5
+  sweatLeanForce: 0.5
+  sweatMaxSpeed: 8
+  sweatFriction: 0
+  sweatReverseResistance: 0
   graceTimeBeforeDrop: 3
   carryMomentumThreshold: 0.9
   orientation: {fileID: 5602420627792538256}
-  pickUpController: {fileID: 5633311045297673444}
   rb: {fileID: 3737546739490107425}
   cameraTransform: {fileID: 0}
 --- !u!136 &5786869375960030745
@@ -1442,7 +1397,6 @@ MonoBehaviour:
   leftHandIK: {fileID: 5171801492009891089}
   HandR_IKCurveName: EnableHandRIK
   HandL_IKCurveName: EnableHandLIK
-  pickUpController: {fileID: 5633311045297673444}
   playerMovement: {fileID: 4369488243040090670}
 --- !u!114 &6176917490806836718
 MonoBehaviour:
@@ -1551,6 +1505,48 @@ MonoBehaviour:
     m_Bits: 32768
   minimumImpactSpeed: 2
   ragDoll: {fileID: 7497302105461997068}
+--- !u!114 &941174050074483496
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5337760577563017796}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 58aec97947acd2e4e8e16da9ec71bc28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PickUpController
+  holdArea: {fileID: 7199614606638496409}
+  CarryLayer:
+    serializedVersion: 2
+    m_Bits: 4096
+  isHolding: 0
+  maxSweat: 15
+  outline: {fileID: 0}
+  isCarryItemBroken: 0
+  pickUpRange: 1.5
+  facingDotThreshold: 0.3
+  minFacingDistance: 0.6
+  objectPlacement: {fileID: 0}
+--- !u!114 &8553728908363124311
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5337760577563017796}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79e85f097029df040bf22615d805b7b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SweatHandler
+  playerMovement: {fileID: 4369488243040090670}
+  sweatPuddlePrefab: {fileID: 4181952714213587993, guid: a237d9a1c837ba9488b088db4d525d92, type: 3}
+  puddleSpawnTime: 10
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 65536
 --- !u!1 &5357874967819582093 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -8320365392235035240, guid: f202bfbe1ca74a840aeafef2b622d787, type: 3}

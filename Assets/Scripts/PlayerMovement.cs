@@ -5,6 +5,21 @@ using UnityEngine.Windows;
 
 public class PlayerMovement : MonoBehaviour
 {
+    public enum BaseMovementState
+    {
+        Regular,
+        Carry
+    }
+    public enum SurfaceState
+    {
+        Normal,
+        Sweat
+    }
+
+    private BaseMovementState baseState = BaseMovementState.Regular;
+    private SurfaceState surfaceState = SurfaceState.Normal;
+
+
     [Header("Regular Movement")]
     [SerializeField] private float regularLeanForce = 5f;          // How hard you "lean"
     [SerializeField] private float regularMaxSpeed = 5f;           // Terminal velocity
@@ -12,10 +27,16 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float regularReverseResistance = 0.5f; // How hard it is to reverse
 
     [Header("Carry Movement")]
-    [SerializeField] private float carryLeanForce = 2f;          // How hard you "lean"
-    [SerializeField] private float carryMaxSpeed = 8f;           // Terminal velocity
-    [SerializeField] private float carryFriction = 0.3f;            // Natural slowing
-    [SerializeField] private float carryReverseResistance = 0.5f; // How hard it is to reverse
+    [SerializeField] private float carryLeanForce = 2f;
+    [SerializeField] private float carryMaxSpeed = 8f;
+    [SerializeField] private float carryFriction = 0.3f;
+    [SerializeField] private float carryReverseResistance = 0.5f;
+
+    [Header("Sweat Puddle Movement")]
+    [SerializeField] private float sweatLeanForce = 2f;
+    [SerializeField] private float sweatMaxSpeed = 8f;
+    [SerializeField] private float sweatFriction = 0.0f;
+    [SerializeField] private float sweatReverseResistance = 0.0f;
 
     [Header("Lean Values")]
     [SerializeField] private float graceTimeBeforeDrop;
@@ -58,24 +79,60 @@ public class PlayerMovement : MonoBehaviour
         rb.isKinematic = true;
     }
 
+    private void ApplyMovementStats()
+    {
+        // Base values
+        switch (baseState)
+        {
+            case BaseMovementState.Regular:
+                leanForce = regularLeanForce;
+                maxSpeed = regularMaxSpeed;
+                friction = regularFriction;
+                reverseResistance = regularReverseResistance;
+                break;
+
+            case BaseMovementState.Carry:
+                leanForce = carryLeanForce;
+                maxSpeed = carryMaxSpeed;
+                friction = carryFriction;
+                reverseResistance = carryReverseResistance;
+                break;
+        }
+
+        // Surface modifiers
+        if (surfaceState == SurfaceState.Sweat)
+        {
+            leanForce = sweatLeanForce;
+            maxSpeed = sweatMaxSpeed;
+            friction = sweatFriction;
+            reverseResistance = sweatReverseResistance;
+        }
+    }
+
+
     public void OnPickupItem()
     {
-        Debug.Log("Toggled Controls to item");
-
-        leanForce = carryLeanForce;
-        maxSpeed = carryMaxSpeed;
-        friction = carryFriction;
-        reverseResistance = carryReverseResistance;
+        baseState = BaseMovementState.Carry;
+        ApplyMovementStats();
     }
 
     public void OnDropItem()
     {
-        Debug.Log("Toggled Controls to regular");
+        baseState = BaseMovementState.Regular;
+        ApplyMovementStats();
+    }
+    public void OnEnterSweat()
+    {
+        Debug.Log("EnterSweat");
+        surfaceState = SurfaceState.Sweat;
+        ApplyMovementStats();
+    }
 
-        leanForce = regularLeanForce;
-        maxSpeed = regularMaxSpeed;
-        friction = regularFriction;
-        reverseResistance = regularReverseResistance;
+    public void OnExitSweat()
+    {
+        Debug.Log("ExitSweat");
+        surfaceState = SurfaceState.Normal;
+        ApplyMovementStats();
     }
 
     private void FixedUpdate()
