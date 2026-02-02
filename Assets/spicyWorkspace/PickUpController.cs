@@ -15,6 +15,8 @@ public class PickUpController : MonoBehaviour
 
     public bool isHolding = false;
     [SerializeField] private float maxSweat = 15f;
+    public Outline outline;
+    [HideInInspector] public bool isCarryItemBroken;
 
     [Header("Placement Settings")]
     [SerializeField] private float pickUpRange = 1.5f;
@@ -46,41 +48,52 @@ public class PickUpController : MonoBehaviour
 
     void Update()
     {
-        Debug.DrawRay(transform.position + (Vector3.up * 1.2f), transform.forward * pickUpRange, Color.red);
-        if(objectPlacement != null && heldItem != null)
+        if(objectPlacement != null)
         {   
-            Vector3 toPodium = objectPlacement.transform.position - transform.position;
-            float dist = toPodium.magnitude;
-
+            Debug.DrawRay(transform.position + (Vector3.up * 1.2f), transform.forward * pickUpRange, Color.red);
             // Horizontal-only facing check
-            Vector3 forward = transform.forward;
-            toPodium.y = 0f;
-            forward.y = 0f;
-
-            if (toPodium.sqrMagnitude > 0.0001f && forward.sqrMagnitude > 0.0001f)
+            canPlaceObject = isFacingTowards();
+            if (isHolding)
             {
-                toPodium.Normalize();
-                forward.Normalize();
-                dot = Vector3.Dot(forward, toPodium);
+                outline.enabled = false;
+                objectPlacement.SetActive(canPlaceObject);
             }
             else
             {
-                dot = 1f; 
-            }
-            canPlaceObject = dist <= minFacingDistance || dot >= facingDotThreshold;
+                outline.enabled = canPlaceObject;
+                objectPlacement.SetActive(false);
 
+            
+            }
         }
         else
         {
             canPlaceObject = false;
         }
-
-        if (canPlaceObject)
-        {
-            objectPlacement.SetActive(true);
-        }
-
+       
     }
+
+    private bool isFacingTowards()
+    {       
+        Vector3 toPodium = objectPlacement.transform.position - transform.position;
+        float dist = toPodium.magnitude;
+        Vector3 forward = transform.forward;
+        toPodium.y = 0f;
+        forward.y = 0f;
+
+        if (toPodium.sqrMagnitude > 0.0001f && forward.sqrMagnitude > 0.0001f)
+        {
+            toPodium.Normalize();
+            forward.Normalize();
+            dot = Vector3.Dot(forward, toPodium);
+        }
+        else
+        {
+            dot = 1f; 
+        }
+        return dist <= minFacingDistance || dot >= facingDotThreshold;
+    }
+
 
     void FixedUpdate()
     {
@@ -118,6 +131,7 @@ public class PickUpController : MonoBehaviour
                 heldItem.Place(objectPlacement.transform.position);
                 heldItem = null;
                 isHolding = false;
+                outline.enabled = false;
                 objectPlacement.SetActive(false);
 
                 OnDrop?.Invoke();
@@ -161,7 +175,7 @@ public class PickUpController : MonoBehaviour
         {
             RaycastHit hit;
 
-            if (Physics.Raycast(transform.position + (Vector3.up * 1.2f), transform.forward, out hit, pickUpRange, CarryLayer))
+            if (Physics.SphereCast(transform.position + (Vector3.up * 1.2f), 0.5f, transform.forward, out hit, pickUpRange, CarryLayer))
             {
                 PickUpObject(hit.transform.gameObject);
             }

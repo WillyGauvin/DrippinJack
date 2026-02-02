@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 3174373502059855424}
   - component: {fileID: 8233205770066510921}
   - component: {fileID: 491285931626105303}
+  - component: {fileID: 4968546621734499600}
   m_Layer: 12
   m_Name: CarryItem
   m_TagString: Untagged
@@ -57,6 +58,7 @@ MonoBehaviour:
   wallLayer:
     serializedVersion: 2
     m_Bits: 32768
+  outline: {fileID: 4968546621734499600}
   itemCollider: {fileID: 491285931626105303}
   isHeld: 0
   isBroken: 0
@@ -109,6 +111,24 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.60291266, y: 1.0491176, z: 0.5781748}
   m_Center: {x: -0.0035452843, y: 0.5690074, z: 0.00014901161}
+--- !u!114 &4968546621734499600
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2325752844349021959}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Outline
+  outlineMode: 0
+  outlineColor: {r: 0.8196079, g: 0.8196079, b: 0.14901961, a: 1}
+  outlineWidth: 2
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
 --- !u!1001 &1168859986862420039
 PrefabInstance:
   m_ObjectHideFlags: 0

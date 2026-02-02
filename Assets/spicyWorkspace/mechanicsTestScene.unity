@@ -540,10 +540,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3174373502059855424, guid: e48101b2c3b986e4d9e8c5341db5715b, type: 3}
+      propertyPath: outline
+      value: 
+      objectReference: {fileID: 1484851014}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2325752844349021959, guid: e48101b2c3b986e4d9e8c5341db5715b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1484851014}
   m_SourcePrefab: {fileID: 100100000, guid: e48101b2c3b986e4d9e8c5341db5715b, type: 3}
 --- !u!1 &250014421
 GameObject:
@@ -2106,6 +2113,7 @@ MonoBehaviour:
     m_Bits: 4096
   isHolding: 0
   maxSweat: 15
+  outline: {fileID: 0}
   pickUpRange: 1.5
   facingDotThreshold: 0.3
   minFacingDistance: 0.6
@@ -2445,10 +2453,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4873882063042785032, guid: c9cbe7390731e9d45984a5c63fd93815, type: 3}
+      propertyPath: m_Size.y
+      value: 2.89
+      objectReference: {fileID: 0}
     - target: {fileID: 6111459392622442766, guid: c9cbe7390731e9d45984a5c63fd93815, type: 3}
       propertyPath: m_Name
       value: podeum (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 7490054075784158505, guid: c9cbe7390731e9d45984a5c63fd93815, type: 3}
+      propertyPath: outline
+      value: 
+      objectReference: {fileID: 1484851014}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2566,6 +2582,29 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1453141313}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1484851009 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2325752844349021959, guid: e48101b2c3b986e4d9e8c5341db5715b, type: 3}
+  m_PrefabInstance: {fileID: 240850315}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1484851014
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1484851009}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Outline
+  outlineMode: 0
+  outlineColor: {r: 0.8196079, g: 0.8196079, b: 0.14901961, a: 1}
+  outlineWidth: 2
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
 --- !u!1 &1609776448
 GameObject:
   m_ObjectHideFlags: 0

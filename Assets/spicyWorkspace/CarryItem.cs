@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class CarryItem : MonoBehaviour
@@ -26,20 +27,22 @@ public class CarryItem : MonoBehaviour
     [Header("Item States")]
     [SerializeField] public GameObject intactObject;
     [SerializeField] public GameObject brokenObject;
+    [SerializeField] public Outline outline ;
+    public bool isBroken = false;
+    public bool isHeld = false;
 
     [Header("Layers")]
     [SerializeField] private LayerMask groundLayer;
     [SerializeField] private LayerMask wallLayer;
 
     public BoxCollider itemCollider;
-    public bool isHeld = false;
-    public bool isBroken = false;
     public Rigidbody rb;
 
     private void Awake()
     {
         intactObject.SetActive(true);
         brokenObject.SetActive(false);
+        outline.enabled = false;
     }
 
     // Update is called once per frame
@@ -56,6 +59,15 @@ public class CarryItem : MonoBehaviour
             {
                 wetMeterCounter = 0;
             }
+        }
+        if(health <= 0)
+        {
+            isBroken = true;
+            
+        }
+        if(isBroken)
+        {
+        outline.enabled = !isBroken;
         }
     }
 
@@ -107,7 +119,7 @@ public class CarryItem : MonoBehaviour
         transform.parent = null;
 
         rb.isKinematic = false;
-        rb.linearVelocity += playerForward * 8f;
+        rb.linearVelocity += playerForward * 6f;
     }
 
     public void Place(Vector3 position)
@@ -118,6 +130,7 @@ public class CarryItem : MonoBehaviour
         transform.parent = null;
 
         transform.position = position;
+        transform.rotation = Quaternion.Euler(0,0,0);
 
         rb.isKinematic = false;
         
