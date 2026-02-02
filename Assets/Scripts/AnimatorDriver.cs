@@ -34,6 +34,16 @@ public class AnimatorDriver : MonoBehaviour
 
     void Update()
     {
+        float deltaTime = Time.deltaTime;
+
+        if (deltaTime <= 0f)
+        {
+            previousYaw = transform.eulerAngles.y;
+            animator.SetFloat("deltaYawNormalized", 0f);
+            return;
+        }
+        animator.speed = 1f;
+
         animator.SetBool("bIsCarrying", PickUpController.Instance.isHolding);
 
         animator.SetFloat("MomentumLean", playerMovement.CarryMomentum);
@@ -60,9 +70,11 @@ public class AnimatorDriver : MonoBehaviour
         //Set Steering Lean Value
         float currentYaw = transform.eulerAngles.y;
         float deltaYaw = Mathf.DeltaAngle(previousYaw, currentYaw) * Mathf.Sign(fVectorMag);
-        float yawRate = deltaYaw / Time.deltaTime;
+        float yawRate = deltaYaw / deltaTime;
+        yawRate = Mathf.Clamp(yawRate, -720f, 720f);
         float targetLeanValue = (float)Math.Tanh(yawRate * leanAmount * 0.01f);
-        leanValue = Mathf.Lerp(leanValue, targetLeanValue, leanSmoothing * Time.deltaTime);
+        leanValue = Mathf.Lerp(leanValue, targetLeanValue, leanSmoothing * deltaTime);
+
         animator.SetFloat("deltaYawNormalized", leanValue );
         previousYaw = currentYaw;
 
@@ -76,3 +88,4 @@ public class AnimatorDriver : MonoBehaviour
 
     }
 }
+
