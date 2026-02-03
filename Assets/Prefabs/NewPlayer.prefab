@@ -289,7 +289,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f202bfbe1ca74a840aeafef2b622d787, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -5
+      value: -6
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f202bfbe1ca74a840aeafef2b622d787, type: 3}
       propertyPath: m_LocalPosition.y
@@ -297,7 +297,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f202bfbe1ca74a840aeafef2b622d787, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -9
+      value: -5
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f202bfbe1ca74a840aeafef2b622d787, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1337,12 +1337,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   regularLeanForce: 5
   regularMaxSpeed: 5
-  regularFriction: 1
-  regularReverseResistance: 0.5
+  regularFriction: 2
+  regularReverseResistance: 1
   carryLeanForce: 2
   carryMaxSpeed: 8
-  carryFriction: 0.3
-  carryReverseResistance: 0.5
+  carryFriction: 1
+  carryReverseResistance: 2
   sweatLeanForce: 0.5
   sweatMaxSpeed: 8
   sweatFriction: 0

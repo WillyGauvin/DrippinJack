@@ -23,17 +23,17 @@ public class PlayerMovement : MonoBehaviour
     [Header("Regular Movement")]
     [SerializeField] private float regularLeanForce = 5f;          // How hard you "lean"
     [SerializeField] private float regularMaxSpeed = 5f;           // Terminal velocity
-    [SerializeField] private float regularFriction = 1f;            // Natural slowing
-    [SerializeField] private float regularReverseResistance = 0.5f; // How hard it is to reverse
+    [SerializeField] private float regularFriction = 2f;            // Natural slowing
+    [SerializeField] private float regularReverseResistance = 1f; // How hard it is to reverse
 
     [Header("Carry Movement")]
     [SerializeField] private float carryLeanForce = 2f;
     [SerializeField] private float carryMaxSpeed = 8f;
-    [SerializeField] private float carryFriction = 0.3f;
-    [SerializeField] private float carryReverseResistance = 0.5f;
+    [SerializeField] private float carryFriction = 1f;
+    [SerializeField] private float carryReverseResistance = 2f;
 
     [Header("Sweat Puddle Movement")]
-    [SerializeField] private float sweatLeanForce = 2f;
+    [SerializeField] private float sweatLeanForce = 0.5f;
     [SerializeField] private float sweatMaxSpeed = 8f;
     [SerializeField] private float sweatFriction = 0.0f;
     [SerializeField] private float sweatReverseResistance = 0.0f;
@@ -191,25 +191,30 @@ public class PlayerMovement : MonoBehaviour
 
     private void UpdateLean()
     {
-        if (!PickUpController.Instance.isHolding)
-        {
-            carryMomentum = 0.0f;
-            timeUntilDrop = 0.0f;
-            return;
-        }
+        //if (!PickUpController.Instance.isHolding)
+        //{
+        //    carryMomentum = 0.0f;
+        //    timeUntilDrop = 0.0f;
+        //    return;
+        //}
 
         float speed = rb.linearVelocity.magnitude;
 
         carryMomentum = speed / maxSpeed;
 
-        if (carryMomentum >= carryMomentumThreshold)
-        {
-            timeUntilDrop += Time.deltaTime;
+        //if (carryMomentum >= carryMomentumThreshold)
+        //{
+        //    timeUntilDrop += Time.deltaTime;
 
-            if (timeUntilDrop >= graceTimeBeforeDrop)
-            {
-                PickUpController.Instance.DropObject();
-            }
-        }
+        //    if (timeUntilDrop >= graceTimeBeforeDrop)
+        //    {
+        //        PickUpController.Instance.DropObject();
+        //    }
+        //}
+        //else
+        //{
+        //    timeUntilDrop -= Time.deltaTime;
+        //    timeUntilDrop = Mathf.Max(0, timeUntilDrop);
+        //}
     }
 }
