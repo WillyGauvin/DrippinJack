@@ -1,15 +1,16 @@
 using System;
-using Unity.VisualScripting;
+using System.Threading;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 public class UIManager : MonoBehaviour
 {   
-    [SerializeField] private TMPro.TextMeshProUGUI _scoreText;
-    private int _score  = 0;
-    [SerializeField] private TMPro.TextMeshProUGUI _timerText;
-    private int _timer = 0;
-    [SerializeField] private TMPro.TextMeshProUGUI _itemListText;
 
+    [SerializeField] private TMP_Text _scoreText;
+    private int _score  = 0;
+    [SerializeField] private TMP_Text _timerText;
+    public static float _timer = 45f;
+    [SerializeField] private TMP_Text _itemListText;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -19,9 +20,27 @@ public class UIManager : MonoBehaviour
 
     // Update is called once per frame
     void Update()
-    {
-        _timer = Mathf.CeilToInt(Time.deltaTime + _timer);
-        _timerText.text = "Time until alarm: " + _timer.ToString();
+    {  
+        if(_timer > 0)
+        {
+            timerUpdate();    
+        }
+    }
+
+    void timerUpdate()
+    {   
+        if(_timer < 0)
+        {
+            _timer = 0;
+        }
+        else if (_timer <= 30)
+        {
+            _timerText.color = Color.red;
+        }
+        _timer += Time.deltaTime;
+        int minutes = Mathf.FloorToInt(_timer / 60F);
+        int seconds = Mathf.FloorToInt(_timer % 60);
+        _timerText.text = string.Format("Time until alarm: {0:0}:{1:00}", minutes, seconds);
     }
 
     public void UpdateScoreText(int points)

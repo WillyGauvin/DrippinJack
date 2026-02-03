@@ -12,12 +12,9 @@ public class PickUpController : MonoBehaviour
     [SerializeField] private LayerMask CarryLayer;
 
     private CarryItem heldItem;
-
+    private CarryItem outlinedItem;
     public bool isHolding = false;
     [SerializeField] private float maxSweat = 15f;
-    public Outline outline;
-    [HideInInspector] public bool isCarryItemBroken;
-
     [Header("Placement Settings")]
     [SerializeField] private float pickUpRange = 1.5f;
     [SerializeField] private float facingDotThreshold = 0.3f;
@@ -55,22 +52,50 @@ public class PickUpController : MonoBehaviour
             canPlaceObject = isFacingTowards();
             if (isHolding)
             {
-                outline.enabled = false;
                 objectPlacement.SetActive(canPlaceObject);
             }
             else
-            {
-                outline.enabled = canPlaceObject;
-                objectPlacement.SetActive(false);
+            {   
 
-            
+                objectPlacement.SetActive(false);
             }
         }
         else
         {
             canPlaceObject = false;
         }
-       
+
+        if(!isHolding)
+        {
+        RaycastHit hit;
+        CarryItem nearbyItem = null;
+        if (Physics.SphereCast(transform.position + (Vector3.up * 1.2f), 0.5f, transform.forward, out hit, pickUpRange, CarryLayer))
+        {   
+            nearbyItem = hit.transform.GetComponent<CarryItem>();
+            if(isHolding && heldItem == nearbyItem)
+            {
+                nearbyItem = null;
+            }
+        }
+
+        if(outlinedItem != nearbyItem)
+        {   
+            if (outlinedItem != null)
+            {   
+                outlinedItem.outline.enabled = false;
+            }
+
+            outlinedItem = nearbyItem;
+
+            if (outlinedItem != null)
+            {
+                outlinedItem.outline.enabled = true;
+            }
+        }
+        }
+    
+        
+
     }
 
     private bool isFacingTowards()
@@ -131,7 +156,6 @@ public class PickUpController : MonoBehaviour
                 heldItem.Place(objectPlacement.transform.position);
                 heldItem = null;
                 isHolding = false;
-                outline.enabled = false;
                 objectPlacement.SetActive(false);
 
                 OnDrop?.Invoke();
@@ -173,12 +197,15 @@ public class PickUpController : MonoBehaviour
         }
         else
         {
-            RaycastHit hit;
+            if(outlinedItem != null)
+            {   
 
-            if (Physics.SphereCast(transform.position + (Vector3.up * 1.2f), 0.5f, transform.forward, out hit, pickUpRange, CarryLayer))
-            {
-                PickUpObject(hit.transform.gameObject);
+                PickUpObject(outlinedItem.gameObject);
+                
             }
+            // if (Physics.SphereCast(transform.position + (Vector3.up * 1.2f), 0.5f, transform.forward, out hit, pickUpRange, CarryLayer))
+            // {   
+            // }
         }
 
         
