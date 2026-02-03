@@ -26,13 +26,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1793700948977592452}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 4, y: 0.2, z: 4}
+  m_LocalScale: {x: 4, y: 4, z: 0.025}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2988552552629340033}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
 --- !u!33 &7536755882378701077
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -66,7 +66,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: f1a0b1384f9b7d9499117d05d58af27d, type: 2}
+  - {fileID: 2100000, guid: 3ec6a811efbea9147a77c6af2ce0da0e, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -101,7 +101,7 @@ GameObject:
   - component: {fileID: 2988552552629340033}
   - component: {fileID: 7267214245485820082}
   - component: {fileID: 4181952714213587993}
-  m_Layer: 0
+  m_Layer: 18
   m_Name: Puddle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -134,7 +134,7 @@ BoxCollider:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 131072
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -159,4 +159,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SweatPuddle
   collidingLayers:
     serializedVersion: 2
-    m_Bits: 24576
+    m_Bits: 8192
+  handler: {fileID: 0}

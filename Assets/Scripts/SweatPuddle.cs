@@ -16,7 +16,7 @@ public class SweatPuddle : MonoBehaviour
         if (handler == null) return;
         if (((1 << other.gameObject.layer) & collidingLayers) == 0) return;
 
-        handler.ColliderEnteredPuddle(other);
+        handler.PlayerEnteredPuddle(this);
     }
 
     private void OnTriggerExit(Collider other)
@@ -24,6 +24,6 @@ public class SweatPuddle : MonoBehaviour
         if (handler == null) return;
         if (((1 << other.gameObject.layer) & collidingLayers) == 0) return;
 
-        handler.ColliderExitedPuddle(other);
+        handler.PlayerExitedPuddle(this);
     }
 }

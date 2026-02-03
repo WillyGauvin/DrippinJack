@@ -7,7 +7,7 @@ public class SweatHandler : MonoBehaviour
     [SerializeField] private PlayerMovement playerMovement;
     [SerializeField] private SweatPuddle sweatPuddlePrefab;
 
-    private HashSet<Collider> collidersInPuddles = new HashSet<Collider>();
+    private HashSet<SweatPuddle> playerInPuddles = new HashSet<SweatPuddle>();
 
     [Header("Puddle Values")]
     [SerializeField] private float puddleSpawnTime = 5.0f;
@@ -17,6 +17,8 @@ public class SweatHandler : MonoBehaviour
 
     private void Update()
     {
+        Shader.SetGlobalVector("_PlayerPosition", transform.position);
+
         if (!ShouldSpawnPuddle()) return;
 
         SpawnPuddle();
@@ -24,7 +26,7 @@ public class SweatHandler : MonoBehaviour
 
     private void SpawnPuddle()
     {
-        if (!Physics.Raycast(transform.position, Vector3.down, out RaycastHit hit, Mathf.Infinity, groundLayer))
+        if (!Physics.Raycast(transform.position + Vector3.up * 2, Vector3.down, out RaycastHit hit, Mathf.Infinity, groundLayer))
             return;
 
         Vector3 spawnPosition = hit.point;
@@ -45,11 +47,11 @@ public class SweatHandler : MonoBehaviour
         return false;
     }
 
-    public void ColliderEnteredPuddle(Collider col)
+    public void PlayerEnteredPuddle(SweatPuddle puddle)
     {
-        bool wasEmpty = collidersInPuddles.Count == 0;
+        bool wasEmpty = playerInPuddles.Count == 0;
 
-        collidersInPuddles.Add(col);
+        playerInPuddles.Add(puddle);
 
         if (wasEmpty)
         {
@@ -57,15 +59,17 @@ public class SweatHandler : MonoBehaviour
         }
     }
 
-    public void ColliderExitedPuddle(Collider col)
+    public void PlayerExitedPuddle(SweatPuddle puddle)
     {
-        collidersInPuddles.Remove(col);
+        playerInPuddles.Remove(puddle);
 
-        if (collidersInPuddles.Count == 0)
+        if (playerInPuddles.Count == 0)
         {
             playerMovement.OnExitSweat();
         }
     }
+
+
 
 
 }
