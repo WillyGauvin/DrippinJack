@@ -1,4 +1,5 @@
 using System;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class CarryItem : MonoBehaviour
@@ -7,6 +8,7 @@ public class CarryItem : MonoBehaviour
     [Header("Item Stats")]
     public float wetMeterCounter = 0;
     private float health = 1;
+    [SerializeField] public int points = 10;
 
     public float Health
     {
@@ -65,10 +67,7 @@ public class CarryItem : MonoBehaviour
             isBroken = true;
             
         }
-        if(isBroken)
-        {
-        outline.enabled = !isBroken;
-        }
+        
     }
 
     private void BreakObject()
@@ -76,7 +75,13 @@ public class CarryItem : MonoBehaviour
         intactObject.SetActive(false);
         brokenObject.SetActive(true);
         itemCollider.enabled = false;
-        isBroken = true;
+
+        if(this.gameObject.layer == LayerMask.NameToLayer("CarryItem"))
+        {
+            this.gameObject.layer = LayerMask.NameToLayer("Default");
+        }
+        
+        
     }
 
     void OnCollisionEnter(Collision collider)
@@ -96,6 +101,16 @@ public class CarryItem : MonoBehaviour
                 Health -= 1;
             }
         }
+    }
+
+    public void OutlineOn()
+    {
+        outline.enabled = true;
+    }
+
+    public void OutlineOff()
+    {
+        outline.enabled = false;
     }
 
     public void Hold(Transform parent)

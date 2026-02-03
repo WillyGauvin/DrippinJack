@@ -6,7 +6,6 @@ public class DropOffPoint : MonoBehaviour
 
     [Header ("Dropoff Variables")]
     [SerializeField] public GameObject placementOutline;
-    [SerializeField] private Outline outline;
 
     private void Awake()
     {
@@ -19,7 +18,6 @@ public class DropOffPoint : MonoBehaviour
         if(player.gameObject.tag == "Player")
         {   
             PickUpController.Instance.objectPlacement = placementOutline;
-            PickUpController.Instance.outline = outline;
         }
     }
 
@@ -40,8 +38,6 @@ public class DropOffPoint : MonoBehaviour
         {
             PickUpController.Instance.objectPlacement = null;
             DeactivateHighlight();
-            PickUpController.Instance.outline.enabled = false;
-            PickUpController.Instance.outline = null;
         }
     }
 
