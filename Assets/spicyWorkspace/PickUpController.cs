@@ -69,29 +69,29 @@ public class PickUpController : MonoBehaviour
         {
         RaycastHit hit;
         CarryItem nearbyItem = null;
-        if (Physics.SphereCast(transform.position + (Vector3.up * 1.2f), 0.5f, transform.forward, out hit, pickUpRange, CarryLayer))
-        {   
-            nearbyItem = hit.transform.GetComponent<CarryItem>();
-            if(isHolding && heldItem == nearbyItem)
-            {
-                nearbyItem = null;
-            }
-        }
-
-        if(outlinedItem != nearbyItem)
-        {   
-            if (outlinedItem != null)
+            if (Physics.SphereCast(transform.position + (Vector3.up * 1.2f), 0.5f, transform.forward, out hit, pickUpRange, CarryLayer))
             {   
-                outlinedItem.outline.enabled = false;
+                nearbyItem = hit.transform.GetComponent<CarryItem>();
+                if(isHolding && heldItem == nearbyItem)
+                {
+                    nearbyItem = null;
+                }
             }
 
-            outlinedItem = nearbyItem;
+            if(outlinedItem != nearbyItem)
+            {   
+                if (outlinedItem != null)
+                {   
+                    outlinedItem.outline.enabled = false;
+                }
 
-            if (outlinedItem != null)
-            {
-                outlinedItem.outline.enabled = true;
+                outlinedItem = nearbyItem;
+
+                if (outlinedItem != null)
+                {
+                    outlinedItem.outline.enabled = true;
+                }
             }
-        }
         }
         if(isHolding && outlinedItem != null)
         {

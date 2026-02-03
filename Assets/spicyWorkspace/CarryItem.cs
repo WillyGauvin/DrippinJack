@@ -9,6 +9,7 @@ public class CarryItem : MonoBehaviour
     public float wetMeterCounter = 0;
     private float health = 1;
     [SerializeField] public int points = 10;
+    public bool heistItem = false;
 
     public float Health
     {
@@ -45,8 +46,8 @@ public class CarryItem : MonoBehaviour
         intactObject.SetActive(true);
         brokenObject.SetActive(false);
         outline.enabled = false;
-    }
 
+    }
     // Update is called once per frame
     void Update()
     {
@@ -65,7 +66,7 @@ public class CarryItem : MonoBehaviour
         if(health <= 0)
         {
             isBroken = true;
-            
+            GameFlowManager.Instance.UnregisterItem(this);
         }
         
     }
