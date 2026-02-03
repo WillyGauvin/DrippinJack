@@ -93,6 +93,11 @@ public class PickUpController : MonoBehaviour
             }
         }
         }
+        if(isHolding && outlinedItem != null)
+        {
+            outlinedItem.outline.enabled = false;
+            outlinedItem = null;
+        }
     
         
 
