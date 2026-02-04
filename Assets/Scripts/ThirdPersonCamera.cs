@@ -10,9 +10,6 @@ public class ThirdPersonCamera : MonoBehaviour
 
     private void Start()
     {
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
-
         rb.freezeRotation = true; // Prevent physics torque from spinning player
     }
 
