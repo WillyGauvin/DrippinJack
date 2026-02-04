@@ -1,7 +1,4 @@
-using System.Collections;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.Windows;
 
 public class PlayerMovement : MonoBehaviour
 {
@@ -38,6 +35,15 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float sweatMaxSpeed = 8f;
     [SerializeField] private float sweatFriction = 0.0f;
     [SerializeField] private float sweatReverseResistance = 0.0f;
+
+    [Header("Slope Movement")]
+    [SerializeField] private float walkableSlope = 45.0f;
+    [SerializeField] private float maxSlopeSpeedMultiplier = 0.1f;
+    [SerializeField] private float slideSlop = 35.0f;
+    [SerializeField] private float fallSpeedThreshold = 4.5f;
+    [SerializeField] private LayerMask groundMask;
+    private bool isGrounded;
+    private Vector3 groundNormal = Vector3.up;
 
     [Header("Lean Values")]
     [SerializeField] private float graceTimeBeforeDrop;
@@ -124,14 +130,12 @@ public class PlayerMovement : MonoBehaviour
     }
     public void OnEnterSweat()
     {
-        Debug.Log("EnterSweat");
         surfaceState = SurfaceState.Sweat;
         ApplyMovementStats();
     }
 
     public void OnExitSweat()
     {
-        Debug.Log("ExitSweat");
         surfaceState = SurfaceState.Normal;
         ApplyMovementStats();
     }
@@ -158,13 +162,24 @@ public class PlayerMovement : MonoBehaviour
 
         Vector3 leanDir = (forward * input.y + right * input.x);
 
-        if (leanDir.sqrMagnitude > 0.001f)
+        Vector3 slopeMoveDir = Vector3.ProjectOnPlane(leanDir, groundNormal).normalized;
+
+        Vector3 slopeDownDir = Vector3.ProjectOnPlane(Vector3.down, groundNormal).normalized;
+        float uphillDot = Vector3.Dot(slopeMoveDir, -slopeDownDir);
+
+        float slopeAngle = Vector3.Angle(groundNormal, Vector3.up);
+
+        float slopeFactor = Mathf.InverseLerp(0f, walkableSlope, slopeAngle);
+        float uphillMultiplier = Mathf.Lerp(1f, maxSlopeSpeedMultiplier, slopeFactor);
+        float finalForce = leanForce * uphillMultiplier;
+
+        if (slopeMoveDir.sqrMagnitude > 0.001f)
         {
             // Are we leaning against current momentum?
-            float dot = Vector3.Dot(velocity.normalized, leanDir);
+            float dot = Vector3.Dot(velocity.normalized, slopeMoveDir);
             float resistance = dot < 0f ? reverseResistance : 1f;
 
-            rb.AddForce(leanDir * leanForce * resistance, ForceMode.Acceleration);
+            rb.AddForce(slopeMoveDir * finalForce * resistance, ForceMode.Acceleration);
         }
         else
         {
@@ -188,6 +203,18 @@ public class PlayerMovement : MonoBehaviour
     private void Update()
     {
         UpdateLean();
+
+        groundNormal = Vector3.up;
+        RaycastHit hit;
+        if (Physics.Raycast(transform.position + Vector3.up * 0.1f, Vector3.down, out hit, 1.5f, groundMask))
+        {
+            isGrounded = true;
+            groundNormal = hit.normal;
+        }
+        else
+        {
+            isGrounded = false;
+        }
     }
 
     private void UpdateLean()
