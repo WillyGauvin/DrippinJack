@@ -77,9 +77,9 @@ public class CarryItem : MonoBehaviour
         brokenObject.SetActive(true);
         itemCollider.enabled = false;
 
-        if(this.gameObject.layer == LayerMask.NameToLayer("CarryItem"))
+        if(GameFlowManager.Instance.itemsToDeliver.Contains(this))
         {
-            this.gameObject.layer = LayerMask.NameToLayer("Default");
+            GameFlowManager.Instance.UnregisterItem(this);
         }
         
         

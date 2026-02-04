@@ -7,9 +7,9 @@ public class UIManager : MonoBehaviour
 {   
     GameFlowManager gameFlowManager;
     [SerializeField] private TMP_Text _scoreText;
-    private int _score  = 0;
+    public float _score  = 0;
     [SerializeField] private TMP_Text _timerText;
-    public static float _timer = 45f;
+    public float _timer = 45f;
     private bool _timerRunning = false;
     [SerializeField] private TMP_Text _itemListText;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -26,11 +26,11 @@ public class UIManager : MonoBehaviour
     {  
         if(_timerRunning)
         {
-            timerUpdate();
+            TimerUpdate();
         }
     }
 
-    void timerUpdate()
+    void TimerUpdate()
     {   
         if(_timer < 0)
         {
@@ -46,12 +46,12 @@ public class UIManager : MonoBehaviour
         _timerText.text = string.Format("Time until alarm: {0:0}:{1:00}", minutes, seconds);
     }
 
-    public void startTimer()
+    public void StartTimer()
     {
         _timerRunning = true;
     }
 
-    public void stopTimer()
+    public void StopTimer()
     {
         if(_timerRunning)
         {
@@ -60,9 +60,9 @@ public class UIManager : MonoBehaviour
     }
 
 
-    public void UpdateScoreText(int points)
+    public void UpdateScoreText(float points)
     {
-        _score += points;
+        _score = points;
         _scoreText.text = "Score: " + _score.ToString();    
     }
 
@@ -72,6 +72,25 @@ public class UIManager : MonoBehaviour
         {
             _itemListText.text += "- " + item.gameObject.name + " \n";
         }
+    }
+
+    public void strikeThroughItemOnList(CarryItem item)
+    {
+        string currentText = _itemListText.text;
+        string newText = "";
+        string[] lines = currentText.Split('\n');
+        foreach(string line in lines)
+        {
+            if(line.Contains(item.gameObject.name))
+            {
+                newText += "<s>" + line + "</s>\n";
+            }
+            else
+            {
+                newText += line + "\n";
+            }
+        }
+        _itemListText.text = newText;
     }
 
 }
