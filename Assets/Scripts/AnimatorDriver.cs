@@ -36,6 +36,10 @@ public class AnimatorDriver : MonoBehaviour
     {
         float deltaTime = Time.deltaTime;
 
+        animator.SetBool("bIsSlipping", playerMovement.AnimSurfaceState == PlayerMovement.SurfaceState.Sweat);
+
+
+
         if (deltaTime <= 0f)
         {
             previousYaw = transform.eulerAngles.y;
