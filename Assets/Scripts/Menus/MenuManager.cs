@@ -10,11 +10,15 @@ public class MenuManager : MonoBehaviour
 
     private void Awake()
     {
-        if (Instance == null)
+        if (Instance != null && Instance != this)
         {
-            Instance = this;
-            DontDestroyOnLoad(gameObject);
+            Destroy(gameObject);
+            return;
         }
+
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
+
         pauseMenu.SetActive(false);
     }
     private void OnEnable()
@@ -42,25 +46,15 @@ public class MenuManager : MonoBehaviour
 
     public void Resume()
     {
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
-
-        if (PlayerController.Instance != null)
-            PlayerController.Instance.SetActionMap(PlayerController.ActionMap.Player);
-
         pauseMenu.SetActive(false);
-        Time.timeScale = 1.0f;
+
+        TimeManager.Instance.SetTarget(1.0f, 0.0f, TimeManager.TimeType.Pause);
     }
     public void Pause()
     {
-        Time.timeScale = 0.0f;
+        TimeManager.Instance.SetTarget(0.0f, 0.0f, TimeManager.TimeType.Pause);
+
         pauseMenu.SetActive(true);
-
-        if (PlayerController.Instance != null)
-            PlayerController.Instance.SetActionMap(PlayerController.ActionMap.UI);
-
-        Cursor.visible = true;
-        Cursor.lockState = CursorLockMode.None;
     }
 
     public void QuitGame()
