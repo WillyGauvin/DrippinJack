@@ -16,24 +16,29 @@ public class Ragdoll : MonoBehaviour
         StandingUp,
         ResettingBones
     }
+    [Header("References")]
     [SerializeField] private Transform armetureRoot;
+    [SerializeField] private PlayerMovement playerMovement;
+    [SerializeField] private Transform hipsBone;
+    [SerializeField] private CinemachineCamera ragdollCamera;
 
+    [Header("Animation State/Clip names")]
     [SerializeField] private string faceUpStandUpStateName;
     [SerializeField] private string faceUpStandUpClipName;
-
     [SerializeField] private string faceDownStandUpStateName;
     [SerializeField] private string faceDownStandUpClipName;
 
+    [Header("ResetValues")]
     [SerializeField] private float timeToResetBones;
+    [SerializeField] private float minTimeToWakeUp;
+    [SerializeField] private float maxTimeToWakeUp;
     private float elapsedResetBonesTime;
 
-    [SerializeField] private PlayerMovement playerMovement;
 
     private Rigidbody[] ragdollRigidbodies;
     private RagdollState currentState = RagdollState.Walking;
     private Animator animator;
     private float timeToWakeUp;
-    [SerializeField] private Transform hipsBone;
 
     private BoneTransform[] faceUpStandUpBoneTransforms;
     private BoneTransform[] faceDownStandUpBoneTransforms;
@@ -41,7 +46,6 @@ public class Ragdoll : MonoBehaviour
     private Transform[] bones;
     private bool isFacingUp;
 
-    [SerializeField] private CinemachineCamera ragdollCamera;
 
     void Awake()
     {
@@ -95,7 +99,7 @@ public class Ragdoll : MonoBehaviour
         hitRigidbody.AddForceAtPosition(force, hitPoint, ForceMode.Impulse);
 
         currentState = RagdollState.Ragdoll;
-        timeToWakeUp = Random.Range(5, 10);
+        timeToWakeUp = Random.Range(minTimeToWakeUp, maxTimeToWakeUp);
     }
 
     private Rigidbody FindHitRigidbody(Vector3 hitPoint)
