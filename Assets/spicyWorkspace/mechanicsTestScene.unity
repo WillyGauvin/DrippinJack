@@ -2460,6 +2460,7 @@ MonoBehaviour:
   CarryLayer:
     serializedVersion: 2
     m_Bits: 4096
+  isPodiumUsed: 0
   isHolding: 0
   maxSweat: 15
   pickUpRange: 1.5
@@ -3073,9 +3074,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameFlowManager
   uiManager: {fileID: 1823705131}
   isGameOver: 0
-  isGameWon: 0
+  escaped: 0
   isGameStarted: 0
   totalPoints: 0
+  timeLimit: 420
+  timerRunning: 0
   itemsToDeliver: []
   deliveredItems: []
 --- !u!4 &1568094888
