@@ -86,7 +86,9 @@ public class PlayerController : MonoBehaviour
 
     private void ToggleRagDoll(InputAction.CallbackContext ctx)
     {
+#if UNITY_EDITOR
         ragdoll.TriggerRagdoll(Vector3.right * 5.0f, ragdoll.transform.position + Vector3.up);
+#endif
     }
 
     public void SetActionMap(ActionMap map)
