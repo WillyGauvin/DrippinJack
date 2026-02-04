@@ -1,7 +1,5 @@
 using System.Collections;
-using System.Collections.Generic;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -117,7 +115,6 @@ public class TutorialManager : MonoBehaviour
             yield return null;
         }
 
-
         countdownText.text = "STEAL";
 
         TimeManager.Instance.SetTarget(1.0f, 0.0f, TimeManager.TimeType.Tutorial);
@@ -125,8 +122,5 @@ public class TutorialManager : MonoBehaviour
         yield return new WaitForSecondsRealtime(1.0f);
 
         countDownPanel.SetActive(false);
-
-
-
     }
 }
