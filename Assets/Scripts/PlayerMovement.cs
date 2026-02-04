@@ -1,7 +1,4 @@
-using System.Collections;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.Windows;
 
 public class PlayerMovement : MonoBehaviour
 {
@@ -38,6 +35,17 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float sweatMaxSpeed = 8f;
     [SerializeField] private float sweatFriction = 0.0f;
     [SerializeField] private float sweatReverseResistance = 0.0f;
+
+    [Header("Slope Movement")]
+    [SerializeField] float freeSlopeAngle = 10f;
+    [SerializeField] float heavySlopeAngle = 20f;
+    [SerializeField] private float maxSlopeSpeedMultiplier = 0.1f;
+    [SerializeField] private float slideSlope = 35.0f;
+    [SerializeField] private float slideForce = 5.0f;
+    [SerializeField] private float fallSpeedThreshold = 4.5f;
+    [SerializeField] private LayerMask groundMask;
+    private bool isGrounded;
+    private Vector3 groundNormal = Vector3.up;
 
     [Header("Lean Values")]
     [SerializeField] private float graceTimeBeforeDrop;
@@ -124,14 +132,12 @@ public class PlayerMovement : MonoBehaviour
     }
     public void OnEnterSweat()
     {
-        Debug.Log("EnterSweat");
         surfaceState = SurfaceState.Sweat;
         ApplyMovementStats();
     }
 
     public void OnExitSweat()
     {
-        Debug.Log("ExitSweat");
         surfaceState = SurfaceState.Normal;
         ApplyMovementStats();
     }
@@ -141,6 +147,7 @@ public class PlayerMovement : MonoBehaviour
         MoveWithInertia();
     }
 
+    private float excessSpeed;
     private void MoveWithInertia()
     {
         Vector2 input = PlayerController.Instance.moveInput;
@@ -156,38 +163,124 @@ public class PlayerMovement : MonoBehaviour
 
         Vector3 velocity = rb.linearVelocity;
 
-        Vector3 leanDir = (forward * input.y + right * input.x);
+        Vector3 horizontalVel = new Vector3(velocity.x,0f,velocity.z);
 
-        if (leanDir.sqrMagnitude > 0.001f)
+        // Calculate how much speed is above max
+        excessSpeed = Mathf.Max(0f, horizontalVel.magnitude - maxSpeed);
+
+        Vector3 leanDir = forward * input.y + right * input.x;
+
+        float slopeAngle = Vector3.Angle(groundNormal, Vector3.up);
+
+        Vector3 slopeDownDir = Vector3.ProjectOnPlane(Vector3.down, groundNormal).normalized;
+
+        Vector3 slopeMoveDir = Vector3.ProjectOnPlane(leanDir, groundNormal);
+        if (slopeMoveDir.sqrMagnitude > 0.0001f)
+            slopeMoveDir.Normalize();
+
+        bool movingDownhill = false;
+
+        Vector3 slopeVelocity =
+            Vector3.ProjectOnPlane(rb.linearVelocity, groundNormal);
+
+        if (slopeVelocity.sqrMagnitude > 0.01f)
         {
-            // Are we leaning against current momentum?
-            float dot = Vector3.Dot(velocity.normalized, leanDir);
-            float resistance = dot < 0f ? reverseResistance : 1f;
+            movingDownhill =
+                Vector3.Dot(slopeVelocity.normalized, slopeDownDir) > 0.1f;
+        }
 
-            rb.AddForce(leanDir * leanForce * resistance, ForceMode.Acceleration);
+
+        //Uphill Speed Reduction
+        float slopeFactor;
+
+        if (slopeAngle <= freeSlopeAngle)
+        {
+            slopeFactor = 0f; // no penalty
         }
         else
         {
-            // Apply friction when not leaning
-            rb.AddForce(-velocity * friction, ForceMode.Acceleration);
+            slopeFactor = Mathf.InverseLerp(freeSlopeAngle, heavySlopeAngle, slopeAngle);
         }
 
-        // Clamp speed
-        if (rb.linearVelocity.magnitude > maxSpeed)
-            rb.linearVelocity = rb.linearVelocity.normalized * maxSpeed;
+        float uphillMultiplier = Mathf.Lerp(1f, maxSlopeSpeedMultiplier, slopeFactor);
 
-        // Clamp horizontal speed only (important!)
-        Vector3 horizontalVel = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
-        if (horizontalVel.magnitude > maxSpeed)
+        float finalForce = leanForce * uphillMultiplier;
+
+        //Movement Force
+        if (slopeMoveDir.sqrMagnitude > 0.001f)
         {
-            horizontalVel = horizontalVel.normalized * maxSpeed;
-            rb.linearVelocity = new Vector3(horizontalVel.x, rb.linearVelocity.y, horizontalVel.z);
+            float allowedSpeed = maxSpeed + excessSpeed;
+
+            float speedFactor = Mathf.Clamp01(
+                (allowedSpeed - horizontalVel.magnitude) / maxSpeed
+            );
+
+            float momentumDot = velocity.sqrMagnitude > 0.01f
+                ? Vector3.Dot(velocity.normalized, slopeMoveDir)
+                : 1f;
+
+            float resistance = momentumDot < 0f ? reverseResistance : 1f;
+
+            rb.AddForce(
+                slopeMoveDir * finalForce * resistance * speedFactor,
+                ForceMode.Acceleration
+            );
         }
+
+        // Friction
+        if (input.sqrMagnitude < 0.01f)
+        {
+            float downhillFactor = Mathf.InverseLerp(0f, slideSlope, slopeAngle);
+
+            float frictionMultiplier = movingDownhill ? Mathf.Lerp(0.6f, 0.1f, downhillFactor) : 1f;
+
+            rb.AddForce(-velocity * friction * frictionMultiplier, ForceMode.Acceleration);
+        }
+
+        //Slope Gravity
+        if (isGrounded)
+        {
+            Vector3 gravityAlongSlope = Vector3.ProjectOnPlane(Physics.gravity, groundNormal);
+
+            rb.AddForce(gravityAlongSlope, ForceMode.Acceleration);
+        }
+
+        if (isGrounded && slopeAngle > slideSlope)
+        {
+            rb.AddForce(slopeDownDir * slideForce, ForceMode.Acceleration);
+        }
+
+
+        //if (!movingDownhill)
+        //{
+        //    Vector3 horizontalVel = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
+
+        //    // Clamp horizontal speed only (important!)
+        //    if (horizontalVel.magnitude > maxSpeed)
+        //    {
+        //        horizontalVel = horizontalVel.normalized * maxSpeed;
+        //        rb.linearVelocity = new Vector3(horizontalVel.x, rb.linearVelocity.y, horizontalVel.z);
+        //    }
+        //}
     }
 
+    private Vector3 lastGroundNormal = Vector3.up;
     private void Update()
     {
         UpdateLean();
+
+        RaycastHit hit;
+        if (Physics.Raycast(transform.position + Vector3.up * 0.1f, Vector3.down, out hit, 1.5f, groundMask))
+        {
+            isGrounded = true;
+            groundNormal = hit.normal;
+            lastGroundNormal = hit.normal;
+        }
+        else
+        {
+            isGrounded = false;
+            groundNormal = lastGroundNormal;
+        }
     }
 
     private void UpdateLean()
