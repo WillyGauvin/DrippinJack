@@ -66,7 +66,6 @@ public class CarryItem : MonoBehaviour
         if(health <= 0)
         {
             isBroken = true;
-            GameFlowManager.Instance.UnregisterItem(this);
         }
         
     }
@@ -76,6 +75,7 @@ public class CarryItem : MonoBehaviour
         intactObject.SetActive(false);
         brokenObject.SetActive(true);
         itemCollider.enabled = false;
+        isBroken = true;
 
         if(GameFlowManager.Instance.itemsToDeliver.Contains(this))
         {
@@ -135,7 +135,7 @@ public class CarryItem : MonoBehaviour
         transform.parent = null;
 
         rb.isKinematic = false;
-        rb.linearVelocity += playerForward * 6f;
+        rb.linearVelocity += playerForward * 5f;
     }
 
     public void Place(Vector3 position)

@@ -50,18 +50,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CarryItem
   wetMeterCounter: 0
+  points: 10
+  heistItem: 0
   intactObject: {fileID: 2087970549376945430}
   brokenObject: {fileID: 4301951962957130017}
+  outline: {fileID: 4968546621734499600}
+  isBroken: 0
+  isHeld: 0
   groundLayer:
     serializedVersion: 2
     m_Bits: 65536
   wallLayer:
     serializedVersion: 2
     m_Bits: 32768
-  outline: {fileID: 4968546621734499600}
   itemCollider: {fileID: 491285931626105303}
-  isHeld: 0
-  isBroken: 0
   rb: {fileID: 8233205770066510921}
 --- !u!54 &8233205770066510921
 Rigidbody:
@@ -100,7 +102,7 @@ BoxCollider:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 2049
+    m_Bits: 6145
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 8192
