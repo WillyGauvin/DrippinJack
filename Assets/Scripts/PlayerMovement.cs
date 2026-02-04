@@ -18,6 +18,7 @@ public class PlayerMovement : MonoBehaviour
 
     private BaseMovementState baseState = BaseMovementState.Regular;
     private SurfaceState surfaceState = SurfaceState.Normal;
+    public SurfaceState AnimSurfaceState => surfaceState;
 
 
     [Header("Regular Movement")]
