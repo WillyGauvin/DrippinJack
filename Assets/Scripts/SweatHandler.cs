@@ -19,37 +19,43 @@ public class SweatHandler : MonoBehaviour
     {
         Shader.SetGlobalVector("_PlayerPosition", transform.position);
 
-        if (!ShouldSpawnPuddle()) return;
-
-        SpawnPuddle();
+        TrySpawnPuddle();
     }
 
-    private void SpawnPuddle()
+
+
+    private void TrySpawnPuddle()
     {
-        if (!Physics.Raycast(transform.position + Vector3.up * 2, Vector3.down, out RaycastHit hit, Mathf.Infinity, groundLayer))
-            return;
-
-        Vector3 spawnPosition = hit.point;
-
-        SweatPuddle puddle = Object.Instantiate(sweatPuddlePrefab, spawnPosition, Quaternion.identity).GetComponent<SweatPuddle>();
-        puddle.Init(this);
-    }
-
-    private bool ShouldSpawnPuddle()
-    {
+        //If we are in ragdoll
         if (!playerMovement.isActiveAndEnabled)
         {
             elapsedTime = 0.0f;
-            return false;
+            return;
         }
+
+        //If there is no ground
+        if (!Physics.Raycast(transform.position + Vector3.up * 2, Vector3.down, out RaycastHit hit, Mathf.Infinity, groundLayer))
+            return;
+
+        //If the ground is tagged "NoSweat" i.e stairs
+        if (hit.collider.tag == "NoSweat")
+        {
+            elapsedTime = 0.0f;
+            return;
+        }
+
         elapsedTime += Time.deltaTime;
 
         if (elapsedTime >= puddleSpawnTime)
         {
             elapsedTime = 0.0f;
-            return true;
+            SpawnPuddle(hit.point);
         }
-        return false;
+    }
+    private void SpawnPuddle(Vector3 position)
+    {
+        SweatPuddle puddle = Object.Instantiate(sweatPuddlePrefab, position, Quaternion.identity).GetComponent<SweatPuddle>();
+        puddle.Init(this);
     }
 
     public void PlayerEnteredPuddle(SweatPuddle puddle)
