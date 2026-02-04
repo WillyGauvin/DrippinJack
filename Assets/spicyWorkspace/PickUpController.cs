@@ -10,6 +10,8 @@ public class PickUpController : MonoBehaviour
     [Header("Pick Up Settings")]
     [SerializeField] Transform holdArea;
     [SerializeField] private LayerMask CarryLayer;
+    public bool isPodiumUsed;
+    
 
     private CarryItem heldItem;
     private CarryItem outlinedItem;
@@ -152,7 +154,7 @@ public class PickUpController : MonoBehaviour
 
     void PlaceObject()
     {   
-        if(!isHolding || heldItem == null) return;
+        if(!isHolding || heldItem == null || isPodiumUsed) return;
 
         else if(objectPlacement != null)
         {   
@@ -178,7 +180,7 @@ public class PickUpController : MonoBehaviour
         heldItem = null;
         isHolding = false;
 
-        if (objectPlacement)
+        if (objectPlacement != null)
         {
             objectPlacement.SetActive(false);
             objectPlacement = null;
@@ -208,9 +210,7 @@ public class PickUpController : MonoBehaviour
                 PickUpObject(outlinedItem.gameObject);
                 
             }
-            // if (Physics.SphereCast(transform.position + (Vector3.up * 1.2f), 0.5f, transform.forward, out hit, pickUpRange, CarryLayer))
-            // {   
-            // }
+
         }
 
         

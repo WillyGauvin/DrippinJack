@@ -225,7 +225,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   placementOutline: {fileID: 5590274676094618388}
-  outline: {fileID: 0}
+  isUsed: 0
+  isPlayerNearby: 0
+  carryLayer:
+    serializedVersion: 2
+    m_Bits: 4096
 --- !u!135 &2068067817059230946
 SphereCollider:
   m_ObjectHideFlags: 0
