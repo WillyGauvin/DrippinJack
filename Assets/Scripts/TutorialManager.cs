@@ -1,3 +1,4 @@
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -77,6 +78,49 @@ public class TutorialManager : MonoBehaviour
     private void EndTutorial()
     {
         tutorialMenu.SetActive(false);
+        StartCountdown();
+    }
+
+    [SerializeField] private GameObject countDownPanel;
+    [SerializeField] private Image countdownImage;
+    [SerializeField] private TMP_Text countdownText;
+    private void StartCountdown()
+    {
+        StartCoroutine(CountDown());
+    }   
+
+    private IEnumerator CountDown()
+    {
+        countDownPanel.SetActive(true);
+
+        countdownText.text = "Ready?";
+        yield return new WaitForSecondsRealtime(1.0f);
+        countdownText.text = "3";
+        yield return new WaitForSecondsRealtime(1.0f);
+        countdownText.text = "2";
+        yield return new WaitForSecondsRealtime(1.0f);
+        countdownText.text = "1";
+
+        float fadeDuration = 1.0f;
+        float elapsed = 0f;
+
+        Color color = countdownImage.color;
+        float startingAlpha = color.a;
+
+        while (elapsed < fadeDuration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            color.a = Mathf.Lerp(startingAlpha, 0f, elapsed / fadeDuration);
+            countdownImage.color = color;
+            yield return null;
+        }
+
+        countdownText.text = "STEAL";
+
         TimeManager.Instance.SetTarget(1.0f, 0.0f, TimeManager.TimeType.Tutorial);
+
+        yield return new WaitForSecondsRealtime(1.0f);
+
+        countDownPanel.SetActive(false);
     }
 }
