@@ -9,9 +9,10 @@ public class GameFlowManager : MonoBehaviour
     public bool isGameOver = false;
     public bool isGameWon = false;
     public bool isGameStarted = false;
-    public int totalPoints = 0;
+    public float totalPoints ;
 
     public List<CarryItem> itemsToDeliver = new ();
+    public List<CarryItem> deliveredItems = new ();
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -37,10 +38,25 @@ public class GameFlowManager : MonoBehaviour
 
     public void UnregisterItem(CarryItem item)
     {   
-        itemsToDeliver.Remove(item);
-        if(item.isBroken == false ) return;
-        totalPoints += item.points;
-        uiManager.UpdateScoreText(item.points);
+        if(deliveredItems.Contains(item)) return;
+        deliveredItems.Add(item);
+        float earnedPoints;
+        
+        if(itemsToDeliver.Contains(item)){
+            itemsToDeliver.Remove(item);
+            earnedPoints = item.points * 5;
+            uiManager.strikeThroughItemOnList(item);   
+            
+        }
+        else
+        {
+            earnedPoints = item.points;
+        }
+
+        if(item.isBroken) return;
+        totalPoints += earnedPoints;
+        uiManager.UpdateScoreText(totalPoints);
+            
         
     }
 
