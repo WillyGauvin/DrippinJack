@@ -166,7 +166,7 @@ GameObject:
   - component: {fileID: 1556484195602641520}
   - component: {fileID: 5026950447143505676}
   m_Layer: 5
-  m_Name: Tutorial
+  m_Name: GameStart
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

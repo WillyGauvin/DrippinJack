@@ -37,6 +37,11 @@ public class SweatHandler : MonoBehaviour
 
     private bool ShouldSpawnPuddle()
     {
+        if (!playerMovement.isActiveAndEnabled)
+        {
+            elapsedTime = 0.0f;
+            return false;
+        }
         elapsedTime += Time.deltaTime;
 
         if (elapsedTime >= puddleSpawnTime)
