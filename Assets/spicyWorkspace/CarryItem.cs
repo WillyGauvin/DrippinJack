@@ -77,12 +77,13 @@ public class CarryItem : MonoBehaviour
         itemCollider.enabled = false;
         isBroken = true;
 
-        if(GameFlowManager.Instance.itemsToDeliver.Contains(this))
+        if(GameFlowManager.Instance != null)
         {
-            GameFlowManager.Instance.UnregisterItem(this);
+            if (GameFlowManager.Instance.itemsToDeliver.Contains(this))
+            {
+                GameFlowManager.Instance.UnregisterItem(this);
+            }
         }
-        
-        
     }
 
     void OnCollisionEnter(Collision collider)
