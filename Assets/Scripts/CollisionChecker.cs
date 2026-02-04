@@ -18,6 +18,9 @@ public class CollisionComponent : MonoBehaviour
     [Header("References")]
     [SerializeField] private Ragdoll ragDoll;
 
+    [Header("Debug")]
+    [SerializeField] private bool logCollisionSpeeds = false;
+
     private List<HitList> hitList = new List<HitList>();
 
     private void Awake()
@@ -47,6 +50,10 @@ public class CollisionComponent : MonoBehaviour
         {
             ragDoll.TriggerRagdoll(normal * impactSpeed, collision.contacts[0].point);
             PickUpController.Instance.DropObject();
+        }
+        if(logCollisionSpeeds)
+        {
+            Debug.Log(impactSpeed);
         }
     }
 
