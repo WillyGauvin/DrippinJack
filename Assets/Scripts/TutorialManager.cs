@@ -13,6 +13,11 @@ public class TutorialManager : MonoBehaviour
     [SerializeField] private Sprite[] tutorialImages;
     private int currentPage;
 
+    private void Awake()
+    {
+        previous.interactable = false;
+    }
+
     private void Start()
     {
         TimeManager.Instance.SetTarget(0.0f, 0.0f, TimeManager.TimeType.Tutorial);
@@ -118,6 +123,8 @@ public class TutorialManager : MonoBehaviour
         countdownText.text = "STEAL";
 
         TimeManager.Instance.SetTarget(1.0f, 0.0f, TimeManager.TimeType.Tutorial);
+
+        GameFlowManager.Instance.StartGame();
 
         yield return new WaitForSecondsRealtime(1.0f);
 

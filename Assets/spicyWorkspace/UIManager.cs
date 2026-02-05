@@ -9,7 +9,7 @@ public class UIManager : MonoBehaviour
     [SerializeField] private TMP_Text _timerText;
     [SerializeField] private TMP_Text _itemListText;
 
-    public void SetTimer(float time, bool nearEnd, bool isRunning)
+    public void SetTimer(float time, bool nearEnd)
     {   
         int minutes = Mathf.FloorToInt(time / 60F);
         int seconds = Mathf.FloorToInt(time % 60);
