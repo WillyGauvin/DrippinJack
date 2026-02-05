@@ -80,4 +80,5 @@ public enum MixerGroupType
     Master,
     Music,
     SFX,
+    UI
 }

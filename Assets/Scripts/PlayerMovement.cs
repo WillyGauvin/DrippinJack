@@ -42,7 +42,6 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float maxSlopeSpeedMultiplier = 0.1f;
     [SerializeField] private float slideSlope = 35.0f;
     [SerializeField] private float slideForce = 5.0f;
-    [SerializeField] private float fallSpeedThreshold = 4.5f;
     [SerializeField] private LayerMask groundMask;
     private bool isGrounded;
     private Vector3 groundNormal = Vector3.up;
