@@ -43,6 +43,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float slideSlope = 35.0f;
     [SerializeField] private float slideForce = 5.0f;
     [SerializeField] private LayerMask groundMask;
+    [SerializeField] private LayerMask truckMask;
     private bool isGrounded;
     private Vector3 groundNormal = Vector3.up;
 
@@ -248,19 +249,6 @@ public class PlayerMovement : MonoBehaviour
         {
             rb.AddForce(slopeDownDir * slideForce, ForceMode.Acceleration);
         }
-
-
-        //if (!movingDownhill)
-        //{
-        //    Vector3 horizontalVel = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
-
-        //    // Clamp horizontal speed only (important!)
-        //    if (horizontalVel.magnitude > maxSpeed)
-        //    {
-        //        horizontalVel = horizontalVel.normalized * maxSpeed;
-        //        rb.linearVelocity = new Vector3(horizontalVel.x, rb.linearVelocity.y, horizontalVel.z);
-        //    }
-        //}
     }
 
     private Vector3 lastGroundNormal = Vector3.up;
@@ -269,7 +257,13 @@ public class PlayerMovement : MonoBehaviour
         UpdateLean();
 
         RaycastHit hit;
-        if (Physics.Raycast(transform.position + Vector3.up * 0.1f, Vector3.down, out hit, 1.5f, groundMask))
+        if (Physics.Raycast(transform.position + Vector3.up * 0.1f, Vector3.down, out hit, 1.5f, truckMask))
+        {
+            isGrounded = true;
+            groundNormal = Vector3.up;
+            lastGroundNormal = Vector3.up;
+        }
+        else if (Physics.Raycast(transform.position + Vector3.up * 0.1f, Vector3.down, out hit, 1.5f, groundMask))
         {
             isGrounded = true;
             groundNormal = hit.normal;
