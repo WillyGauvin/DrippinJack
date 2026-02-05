@@ -80,6 +80,8 @@ public class CarryItem : MonoBehaviour
         itemCollider.enabled = false;
         rb.constraints = RigidbodyConstraints.FreezePosition;
         rb.constraints = RigidbodyConstraints.FreezeRotation;
+        rb.useGravity = false;
+        
         if(GameFlowManager.Instance != null)
         {
 
