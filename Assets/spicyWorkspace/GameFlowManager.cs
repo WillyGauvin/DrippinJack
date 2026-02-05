@@ -21,6 +21,7 @@ public class GameFlowManager : MonoBehaviour
     [Header("Heist Items")]
     public List<CarryItem> itemsToDeliver = new ();
     public List<CarryItem> deliveredItems = new ();
+    public List<CarryItem> brokenItems = new ();
 
     private void Awake()
     {
@@ -164,9 +165,15 @@ public class GameFlowManager : MonoBehaviour
         }
 
         PushUpdatedItemListToUI();
-        if(item.isBroken) return;
+
+        if (item.isBroken)
+        {
+            brokenItems.Add(item);
+            return;
+        }
         totalPoints += earnedPoints;
         AddScore(earnedPoints);
+
     }
 
 
