@@ -74,15 +74,17 @@ public class CarryItem : MonoBehaviour
     {   
         intactObject.SetActive(false);
         brokenObject.SetActive(true);
-        itemCollider.enabled = false;
-        isBroken = true;
 
+        isBroken = true;
+        rb.isKinematic = false;
+        itemCollider.enabled = false;
+        rb.constraints = RigidbodyConstraints.FreezePosition;
+        rb.constraints = RigidbodyConstraints.FreezeRotation;
         if(GameFlowManager.Instance != null)
         {
-            if (GameFlowManager.Instance.itemsToDeliver.Contains(this))
-            {
-                GameFlowManager.Instance.UnregisterItem(this);
-            }
+
+            GameFlowManager.Instance.UnregisterItem(this);
+            
         }
     }
 
