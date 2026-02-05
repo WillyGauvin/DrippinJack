@@ -256,9 +256,9 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 3607024901156332325}
   - {fileID: 5394041869477213276}
   - {fileID: 3995721965760360759}
-  - {fileID: 3607024901156332325}
   m_Father: {fileID: 4708610555781978366}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &4671703459115429903
@@ -1288,14 +1288,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Ragdoll
   armetureRoot: {fileID: 8881188734242427754}
+  playerMovement: {fileID: 4369488243040090670}
+  hipsBone: {fileID: 6396604781430350759}
+  ragdollCamera: {fileID: 0}
   faceUpStandUpStateName: FaceUpStandUp
   faceUpStandUpClipName: A_Player_Getup_B
   faceDownStandUpStateName: FaceDownStandUp
   faceDownStandUpClipName: A_Player_Getup_F
   timeToResetBones: 0.5
-  playerMovement: {fileID: 4369488243040090670}
-  hipsBone: {fileID: 6396604781430350759}
-  ragdollCamera: {fileID: 0}
+  minTimeToWakeUp: 0
+  maxTimeToWakeUp: 0
 --- !u!54 &3737546739490107425
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1347,6 +1349,15 @@ MonoBehaviour:
   sweatMaxSpeed: 8
   sweatFriction: 0
   sweatReverseResistance: 0
+  freeSlopeAngle: 10
+  heavySlopeAngle: 20
+  maxSlopeSpeedMultiplier: 0.1
+  slideSlope: 35
+  slideForce: 5
+  fallSpeedThreshold: 4.5
+  groundMask:
+    serializedVersion: 2
+    m_Bits: 0
   graceTimeBeforeDrop: 3
   carryMomentumThreshold: 0.9
   orientation: {fileID: 5602420627792538256}
@@ -1393,6 +1404,7 @@ MonoBehaviour:
   maxSpeed: 5
   leanAmount: 8
   leanSmoothing: 5
+  slipSpeedThreshold: 2
   rightHandIK: {fileID: 6061154721096565534}
   leftHandIK: {fileID: 5171801492009891089}
   HandR_IKCurveName: EnableHandRIK
@@ -1505,6 +1517,7 @@ MonoBehaviour:
     m_Bits: 32768
   minimumImpactSpeed: 2
   ragDoll: {fileID: 7497302105461997068}
+  logCollisionSpeeds: 0
 --- !u!114 &941174050074483496
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1521,10 +1534,9 @@ MonoBehaviour:
   CarryLayer:
     serializedVersion: 2
     m_Bits: 4096
+  isPodiumUsed: 0
   isHolding: 0
   maxSweat: 15
-  outline: {fileID: 0}
-  isCarryItemBroken: 0
   pickUpRange: 1.5
   facingDotThreshold: 0.3
   minFacingDistance: 0.6
