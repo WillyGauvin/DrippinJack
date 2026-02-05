@@ -14,13 +14,13 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Will_Museum.unity
     guid: 71769e2fcc8f1004b8c8ceb812a8a69b
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/mechanicsTestScene.unity
     guid: 9bc7c43db39350d40a07a83619257680
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/MovementTest.unity
     guid: b605aacda87b9714f8bfca0252b021a0
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
   m_configObjects:
