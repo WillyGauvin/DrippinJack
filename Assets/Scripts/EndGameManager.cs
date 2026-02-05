@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -9,6 +10,8 @@ public class EndGameManager : MonoBehaviour
     [SerializeField] private Button playAgain, backToMainMenu;
 
     [SerializeField] private GameObject endGamePanel;
+
+    [SerializeField] private GameRecapMenu gameRecap;
 
     private void Awake()
     {
@@ -54,6 +57,26 @@ public class EndGameManager : MonoBehaviour
 
     private void ShowStats()
     {
+        List<CarryItem> itemsToDeliver = GameFlowManager.Instance.itemsToDeliver;
+        List<CarryItem> deliveredItems = GameFlowManager.Instance.deliveredItems;
+
+        int itemsOffList = 0;
+        int otherItems = 0;
+        foreach(CarryItem item in deliveredItems)
+        {
+            if (itemsToDeliver.Contains(item))
+            {
+                itemsOffList++;
+            }
+            else
+            {
+                otherItems++;
+            }
+        }
+
+        bool bonus = itemsOffList == itemsToDeliver.Count;
+
+        gameRecap.ShowStats(itemsOffList, otherItems, itemsToDeliver.Count, bonus, 500);
         //Show how many items they stole
         //How many were on the list
         //Bonus points for getting everything on the list

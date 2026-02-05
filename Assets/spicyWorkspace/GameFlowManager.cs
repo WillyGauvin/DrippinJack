@@ -17,13 +17,11 @@ public class GameFlowManager : MonoBehaviour
 
     [Header("Time Settings")]
     [SerializeField]public float timeLimit = 420f;
-    [SerializeField]public bool timerRunning = false;
 
     [Header("Heist Items")]
     public List<CarryItem> itemsToDeliver = new ();
     public List<CarryItem> deliveredItems = new ();
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -44,30 +42,28 @@ public class GameFlowManager : MonoBehaviour
         PushTimerToUI();
         PushScoreToUI();
         PushInitialItemListToUI();
-        
     }
 
     // Update is called once per frame
     void Update()
     {
-        if(!isGameOver || timerRunning)
+        if(!isGameOver && isGameStarted)
         {
             TimerUpdate(Time.deltaTime);
         }
     }
 
     // Handle timer updates
-    public void StartTimer()
+    public void StartGame()
     {
-        timerRunning = true;
         isGameStarted = true;
         PushTimerToUI();
-
     }
 
-    public void StopTimer()
+    public void StopGame()
     {
-        timerRunning = false;
+        isGameOver = true;
+        EndGameManager.Instance.EndGame();
         PushTimerToUI();
     }
 
@@ -79,12 +75,10 @@ public class GameFlowManager : MonoBehaviour
         PushTimerToUI();
         if(timeLimit <= 0f)
         {
-            timerRunning = false;
             isGameOver = true;
-            // Trigger Game Over Sequence
-        }
 
-    
+            EndGameManager.Instance.EndGame();
+        }
     }
 
     private void PushTimerToUI()
@@ -92,14 +86,13 @@ public class GameFlowManager : MonoBehaviour
         if(uiManager != null)
         {
             bool alarmSoon = timeLimit <= 30f && timeLimit > 0f;
-            uiManager.SetTimer(timeLimit, alarmSoon, timerRunning);
+            uiManager.SetTimer(timeLimit, alarmSoon);
         }
     }
     
     //Handle score updates
     public void AddScore(float points)
     {
-        
         PushScoreToUI();
     } 
 
@@ -174,7 +167,6 @@ public class GameFlowManager : MonoBehaviour
         if(item.isBroken) return;
         totalPoints += earnedPoints;
         AddScore(earnedPoints);
-            
     }
 
 
