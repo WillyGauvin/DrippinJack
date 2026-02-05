@@ -11,6 +11,7 @@ public class AnimatorDriver : MonoBehaviour
     public float maxSpeed = 8f; //used to calculate play rate multiplier
     public float leanAmount = 5f;
     public float leanSmoothing = 5f;
+    public float slipSpeedThreshold = 2f;
 
     public TwoBoneIKConstraint rightHandIK;
     public TwoBoneIKConstraint leftHandIK;
@@ -35,10 +36,6 @@ public class AnimatorDriver : MonoBehaviour
     void Update()
     {
         float deltaTime = Time.deltaTime;
-
-        animator.SetBool("bIsSlipping", playerMovement.AnimSurfaceState == PlayerMovement.SurfaceState.Sweat);
-
-
 
         if (deltaTime <= 0f)
         {
@@ -90,6 +87,26 @@ public class AnimatorDriver : MonoBehaviour
         rightHandIK.weight = rightWeight;
         leftHandIK.weight = leftWeight;
 
-    }
+        if (animator.GetFloat("Speed") > slipSpeedThreshold)
+            {
+
+            animator.SetBool("bIsSlipping", playerMovement.AnimSurfaceState == PlayerMovement.SurfaceState.Sweat);
+
+                if (animator.GetBool("bIsSlipping") == true && animator.GetBool("bIsCarrying") == true)
+                {
+                    animator.SetLayerWeight(3, Mathf.MoveTowards(animator.GetLayerWeight(3), (animator.GetBool("bIsSlipping") && animator.GetBool("bIsCarrying")) ? 1f : 0f, 6f * Time.deltaTime));
+                }
+                else
+                {
+                animator.SetLayerWeight(3, Mathf.MoveTowards(animator.GetLayerWeight(3), (animator.GetBool("bIsSlipping") && animator.GetBool("bIsCarrying")) ? 0f : 0f, 6f * Time.deltaTime));
+                }
+            }
+        else
+            {
+            animator.SetBool("bIsSlipping", false);
+            animator.SetLayerWeight(3, 0.0f);
+            }
+
+        }
 }
 
