@@ -1,15 +1,15 @@
-using System;
-using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Rendering;
+using static VaseMaterialManager;
 
 public class CarryItem : MonoBehaviour
 {   
-
     [Header("Item Stats")]
     public float wetMeterCounter = 0;
     private float health = 1;
     [SerializeField] public int points = 10;
-    public bool heistItem = false;
+
+    public bool upperLevel = false;
 
     public float Health
     {
@@ -41,12 +41,17 @@ public class CarryItem : MonoBehaviour
     public BoxCollider itemCollider;
     public Rigidbody rb;
 
+    public Color color;
+    public Pattern pattern;
+
+    [SerializeField] private Renderer vaseRenderer;
+    [SerializeField] private Renderer[] fragmentRenderers;
+
     private void Awake()
     {
         intactObject.SetActive(true);
         brokenObject.SetActive(false);
         outline.enabled = false;
-
     }
     // Update is called once per frame
     void Update()
@@ -84,9 +89,7 @@ public class CarryItem : MonoBehaviour
         
         if(GameFlowManager.Instance != null)
         {
-
             GameFlowManager.Instance.UnregisterItem(this);
-            
         }
     }
 
@@ -156,6 +159,40 @@ public class CarryItem : MonoBehaviour
         rb.isKinematic = false;
         
     }
+
+    public void ApplyPatternAndColor(Pattern pattern, Color color)
+    {
+        this.pattern = pattern;
+        this.color = color;
+
+        Material mainMat = vaseRenderer.material;
+
+        ApplyPattern(mainMat, this.pattern);
+        ApplyColor(mainMat, this.color);
+
+        foreach (Renderer r in fragmentRenderers)
+        {
+            r.material = mainMat;
+        }
+    }
+
+    void ApplyPattern(Material mat, Pattern pattern)
+    {
+        mat.DisableKeyword("_PATTERN_ZIGZAG");
+        mat.DisableKeyword("_PATTERN_SPIRAL");
+        mat.DisableKeyword("_PATTERN_STARS");
+        mat.DisableKeyword("_PATTERN_STRIPES");
+
+        mat.EnableKeyword("_PATTERN_" + pattern.ToString().ToUpper());
+    }
+
+    void ApplyColor(Material mat, Color color)
+    {
+        mat.SetColor("_Tint", color);
+    }
+
+
+
 
 
 
