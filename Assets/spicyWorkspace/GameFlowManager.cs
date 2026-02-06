@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using System.Text;
+using System.Linq;
 using UnityEngine;
 
 public class GameFlowManager : MonoBehaviour
@@ -22,6 +22,9 @@ public class GameFlowManager : MonoBehaviour
     public List<CarryItem> itemsToDeliver = new ();
     public List<CarryItem> deliveredItems = new ();
     public List<CarryItem> brokenItems = new ();
+    [SerializeField] private int maxUpperLevelItemsInHeist = 2;
+    [SerializeField] private int minUpperLevelItemsInHeist = 1;
+    [SerializeField] private int totalItemsInHeist = 5;
 
     private void Awake()
     {
@@ -34,15 +37,49 @@ public class GameFlowManager : MonoBehaviour
     }
     void Start()
     {
-        foreach (var item in Object.FindObjectsByType<CarryItem>(FindObjectsSortMode.None))
+
+        List<CarryItem> allItems = Object.FindObjectsByType<CarryItem>(FindObjectsSortMode.None).ToList();
+
+        Shuffle(allItems);
+
+        int upperLevelCount = 0;
+
+        foreach (var item in allItems)
         {
-            if (item.heistItem)
+            if (item.upperLevel && upperLevelCount < minUpperLevelItemsInHeist)
+            {
                 itemsToDeliver.Add(item);
+                upperLevelCount++;
+            }
         }
 
+        foreach (var item in allItems)
+        {
+            if (itemsToDeliver.Contains(item))
+                continue; // already picked
+
+            if (item.upperLevel)
+            {
+                if (upperLevelCount >= maxUpperLevelItemsInHeist)
+                    continue; // skip upper-level if we reached the max
+                upperLevelCount++;
+            }
+
+            itemsToDeliver.Add(item);
+
+            if (itemsToDeliver.Count >= totalItemsInHeist)
+                break; // stop when we reached the total
+        }
+
+        if (upperLevelCount < minUpperLevelItemsInHeist)
+        {
+            Debug.Log("minimumUpperlevel items not met");
+        }
+
+        Debug.Log($"{itemsToDeliver.Count} heist Items");
+
         PushTimerToUI();
-        PushScoreToUI();
-        PushInitialItemListToUI();
+        PushItemListToUI();
     }
 
     // Update is called once per frame
@@ -90,60 +127,10 @@ public class GameFlowManager : MonoBehaviour
             uiManager.SetTimer(timeLimit, alarmSoon);
         }
     }
-    
-    //Handle score updates
-    public void AddScore(float points)
+
+    private void PushItemListToUI()
     {
-        PushScoreToUI();
-    } 
-
-    private void PushScoreToUI()
-    {
-        if(uiManager != null)
-        {
-            uiManager.SetScore(totalPoints);
-        }
-    }
-
-    // Handle Heist Item List Updates
-    private string BuildItemListString()
-    {
-        StringBuilder itemListBuilder = new StringBuilder();
-        foreach(CarryItem item in itemsToDeliver)
-        {
-            itemListBuilder.AppendLine("- " + item.gameObject.name + "\n");
-        }
-        return itemListBuilder.ToString();
-    }
-
-    private string UpdateItemListString()
-    {   
-        StringBuilder currentText = new StringBuilder();
-        foreach(CarryItem item in itemsToDeliver)
-        {
-            if(deliveredItems.Contains(item))
-            {
-                currentText.AppendLine("- <s>" + item.gameObject.name + "</s>" + "\n");
-                
-            }
-            else
-            {
-                currentText.AppendLine("- " + item.gameObject.name + "\n");
-            }
-
-        }
-
-        return currentText.ToString();
-    }
-
-    private void PushInitialItemListToUI()
-    {
-        uiManager.SetItemList(BuildItemListString());
-    }
-
-    private void PushUpdatedItemListToUI()
-    {
-        uiManager.SetItemList(UpdateItemListString());
+        uiManager.SetItemList(itemsToDeliver, deliveredItems);
     }
 
     public void UnregisterItem(CarryItem item)
@@ -151,34 +138,40 @@ public class GameFlowManager : MonoBehaviour
         if(item == null) return;
         if(deliveredItems.Contains(item)) return;
 
+        if (item.isBroken)
+        {
+            brokenItems.Add(item);
+            PushItemListToUI();
+            return;
+        }
+
         deliveredItems.Add(item);
         float earnedPoints;
         
         if(itemsToDeliver.Contains(item)){
 
             earnedPoints = item.points * 5;
-            
         }
         else
         {
             earnedPoints = item.points;
         }
 
-        PushUpdatedItemListToUI();
+        PushItemListToUI();
 
-        if (item.isBroken)
-        {
-            brokenItems.Add(item);
-            return;
-        }
         totalPoints += earnedPoints;
-        AddScore(earnedPoints);
+    }
 
+    private void Shuffle<T>(List<T> list)
+    {
+        for (int i = list.Count - 1; i > 0; i--)
+        {
+            int j = Random.Range(0, i + 1);
+            (list[i], list[j]) = (list[j], list[i]);
+        }
     }
 
 
-
-    
 
 
 
