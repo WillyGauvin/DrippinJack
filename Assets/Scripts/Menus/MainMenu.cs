@@ -5,9 +5,11 @@ using UnityEngine.UI;
 
 public class MainMenu : MonoBehaviour
 {
-    [SerializeField] private Button start, testLevels, settings, quit;
+    [SerializeField] private Button start, testLevels, settings, credits, quit;
 
     [SerializeField] private GameObject settingsMenu;
+
+    [SerializeField] private GameObject creditsMenu;
 
     [SerializeField] private GameObject testLevelsMenu;
 
@@ -21,6 +23,9 @@ public class MainMenu : MonoBehaviour
 #endif
 
         settingsMenu.SetActive(false);
+        creditsMenu.SetActive(false);
+
+        TimeManager.Instance.SetTarget(1.0f, 0.0f, TimeManager.TimeType.Pause);
     }
 
     private void OnEnable()
@@ -28,6 +33,7 @@ public class MainMenu : MonoBehaviour
         start.onClick.AddListener(OnStart);
         testLevels.onClick.AddListener(OnTestLevel);
         settings.onClick.AddListener(OnSettings);
+        credits.onClick.AddListener(OnCredits);
         quit.onClick.AddListener(OnQuit);
     }
 
@@ -36,6 +42,7 @@ public class MainMenu : MonoBehaviour
         start.onClick.RemoveListener(OnStart);
         testLevels.onClick.RemoveListener(OnTestLevel);
         settings.onClick.RemoveListener(OnSettings);
+        credits.onClick.RemoveListener(OnCredits);
         quit.onClick.RemoveListener(OnQuit);
     }
 
@@ -53,6 +60,11 @@ public class MainMenu : MonoBehaviour
     private void OnSettings()
     {
         settingsMenu.SetActive(true);
+    }
+
+    private void OnCredits()
+    {
+        creditsMenu.SetActive(true);
     }
 
     private void OnQuit()
