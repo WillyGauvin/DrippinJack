@@ -50,14 +50,14 @@ public class PauseMenu : MonoBehaviour
     private void OnRestartLevel()
     {
         popup.Show("Restart?\nYou will lose all progresss...",
-            () => SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex),
+            () => MusicManager.Instance.LoadSceneWithFade(SceneManager.GetActiveScene().buildIndex),
             () => Debug.Log("Restart Canceled")); ;
     }
 
     private void OnBackToMenu()
     {
         popup.Show("Return to main menu?\nYou will lose all progresss...",
-            () => SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex - 1),
+            () => MusicManager.Instance.LoadSceneWithFade(SceneManager.GetActiveScene().buildIndex - 1),
             () => Debug.Log("OnBack Canceled"));
     }
 
