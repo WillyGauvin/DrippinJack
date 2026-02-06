@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -15,6 +16,8 @@ public class TimeManager : MonoBehaviour
     }
 
     private static Dictionary<TimeType, float> timeScales = new Dictionary<TimeType, float>();
+
+    public static Action OnTimeChanged;
 
     private void Awake()
     {
@@ -57,6 +60,7 @@ public class TimeManager : MonoBehaviour
 
         timeScales[type] = scale;
         UpdateControls();
+        OnTimeChanged?.Invoke();
     }
 
     private void UpdateControls()

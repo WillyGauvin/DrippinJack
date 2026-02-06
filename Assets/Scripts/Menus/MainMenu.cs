@@ -1,3 +1,5 @@
+using System.Collections;
+using Unity.VectorGraphics;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -12,6 +14,8 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private GameObject creditsMenu;
 
     [SerializeField] private GameObject testLevelsMenu;
+
+    [SerializeField] private AudioSource menuMusic;
 
     private void Awake()
     {
@@ -49,8 +53,11 @@ public class MainMenu : MonoBehaviour
     private void OnStart()
     {
         start.interactable = false;
-
-        SceneManager.LoadScene(2);
+        testLevels.interactable = false;
+        settings.interactable = false;
+        credits.interactable = false;
+        quit.interactable = false;
+        StartCoroutine(StartGame());
     }
     private void OnTestLevel()
     {
@@ -74,5 +81,22 @@ public class MainMenu : MonoBehaviour
 #if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false;
 #endif
+    }
+
+    private IEnumerator StartGame()
+    {
+        float startVolume = menuMusic.volume;
+
+        float t = 0f;
+
+        while (t < 1.0f)
+        {
+            t += Time.unscaledDeltaTime;
+            menuMusic.volume = Mathf.Lerp(startVolume, 0f, t / 1.0f);
+            yield return null;
+        }
+
+        menuMusic.volume = 0f;
+        SceneManager.LoadScene(2);
     }
 }
