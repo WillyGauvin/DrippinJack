@@ -47,12 +47,12 @@ public class EndGameManager : MonoBehaviour
     private void OnPlayAgain()
     {
         TimeManager.Instance.SetTarget(1.0f, 0.0f, TimeManager.TimeType.Pause);
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        MusicManager.Instance.LoadSceneWithFade(SceneManager.GetActiveScene().buildIndex);
     }
 
     private void OnBackToMenu()
     {
-        SceneManager.LoadScene("MainMenu");
+        MusicManager.Instance.LoadSceneWithFade(SceneManager.GetActiveScene().buildIndex - 1);
     }
 
     private void ShowStats()
