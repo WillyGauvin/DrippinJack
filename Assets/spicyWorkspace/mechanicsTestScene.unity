@@ -2922,6 +2922,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: podeum (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 6111459392622442766, guid: c9cbe7390731e9d45984a5c63fd93815, type: 3}
+      propertyPath: m_Layer
+      value: 15
+      objectReference: {fileID: 0}
     - target: {fileID: 7490054075784158505, guid: c9cbe7390731e9d45984a5c63fd93815, type: 3}
       propertyPath: outline
       value: 
@@ -3081,6 +3085,7 @@ MonoBehaviour:
   timerRunning: 0
   itemsToDeliver: []
   deliveredItems: []
+  brokenItems: []
 --- !u!4 &1568094888
 Transform:
   m_ObjectHideFlags: 0
@@ -3517,6 +3522,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: podeum (4)
       objectReference: {fileID: 0}
+    - target: {fileID: 6111459392622442766, guid: c9cbe7390731e9d45984a5c63fd93815, type: 3}
+      propertyPath: m_Layer
+      value: 15
+      objectReference: {fileID: 0}
     - target: {fileID: 7490054075784158505, guid: c9cbe7390731e9d45984a5c63fd93815, type: 3}
       propertyPath: outline
       value: 
@@ -3761,10 +3770,6 @@ PrefabInstance:
     - target: {fileID: 6111459392622442766, guid: c9cbe7390731e9d45984a5c63fd93815, type: 3}
       propertyPath: m_Name
       value: podeum (7)
-      objectReference: {fileID: 0}
-    - target: {fileID: 7490054075784158505, guid: c9cbe7390731e9d45984a5c63fd93815, type: 3}
-      propertyPath: outline
-      value: 
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
