@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 [DefaultExecutionOrder(-600)]
 
@@ -60,7 +61,7 @@ public class TimeManager : MonoBehaviour
 
     private void UpdateControls()
     {
-        if (GetTimeScale() > 0.0f)
+        if (GetTimeScale() > 0.0f && SceneManager.GetActiveScene().buildIndex > 1)
         {
             if (PlayerController.Instance != null)
             {
