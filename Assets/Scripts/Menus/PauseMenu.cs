@@ -51,7 +51,7 @@ public class PauseMenu : MonoBehaviour
     {
         popup.Show("Restart?\nYou will lose all progresss...",
             () => SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex),
-            () => Debug.Log("Restart Canceled"));
+            () => Debug.Log("Restart Canceled")); ;
     }
 
     private void OnBackToMenu()

@@ -18,12 +18,15 @@ public class UIManager : MonoBehaviour
         {
             _timerText.color = Color.red;
         }
-        _timerText.text = string.Format("Time until Alarm: {0:0}:{1:00}", minutes, seconds);
+        _timerText.text = string.Format("{0:0}:{1:00}", minutes, seconds);
     }
     
     public void SetScore(float score)
     {
-        _scoreText.text = "Score: " + score.ToString();
+        if (_scoreText != null)
+        {
+            _scoreText.text = "Score: " + score.ToString();
+        }
     }
 
     public void SetItemList(string text)
