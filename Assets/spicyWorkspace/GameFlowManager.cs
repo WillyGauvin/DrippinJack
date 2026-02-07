@@ -11,6 +11,7 @@ public class GameFlowManager : MonoBehaviour
     public bool isGameOver = false;
     public bool escaped = false;
     public bool isGameStarted = false;
+    public bool allItemsBroken = false;
 
     [Header("Score")]
     [SerializeField]public float totalPoints =  0f;
@@ -22,6 +23,7 @@ public class GameFlowManager : MonoBehaviour
     public List<CarryItem> itemsToDeliver = new ();
     public List<CarryItem> deliveredItems = new ();
     public List<CarryItem> brokenItems = new ();
+    private List<CarryItem> allItems = new ();
     [SerializeField] private int maxUpperLevelItemsInHeist = 2;
     [SerializeField] private int minUpperLevelItemsInHeist = 1;
     [SerializeField] private int totalItemsInHeist = 5;
@@ -38,7 +40,7 @@ public class GameFlowManager : MonoBehaviour
     void Start()
     {
 
-        List<CarryItem> allItems = Object.FindObjectsByType<CarryItem>(FindObjectsSortMode.None).ToList();
+        allItems = Object.FindObjectsByType<CarryItem>(FindObjectsSortMode.None).ToList();
 
         Shuffle(allItems);
 
@@ -88,6 +90,12 @@ public class GameFlowManager : MonoBehaviour
         if(!isGameOver && isGameStarted)
         {
             TimerUpdate(Time.deltaTime);
+        }
+        if(allItems.Count == brokenItems.Count)
+        {   
+            allItemsBroken = true;
+            isGameOver = true;
+            EndGameManager.Instance.EndGame();
         }
     }
 
