@@ -1,4 +1,5 @@
 using System.Collections;
+using JetBrains.Annotations;
 using UnityEngine;
 using UnityEngine.Rendering;
 using static VaseMaterialManager;
@@ -108,6 +109,18 @@ public class CarryItem : MonoBehaviour
             GameFlowManager.Instance.UnregisterItem(this);
         }
         wetMeterCounter = 0;
+        //throw parts in random directions
+        foreach (Transform fragment in brokenObject.transform)
+        {
+            Rigidbody fragmentRb = fragment.GetComponent<Rigidbody>();
+            if (fragmentRb != null)
+            {
+                Vector3 randomDirection = new Vector3(Random.Range(-0.8f, 0.2f), Random.Range(-0.8f, -0.5f), Random.Range(-0.2f, 0.2f)).normalized;
+                float randomForce = Random.Range(0.5f, 1f);
+                fragmentRb.AddForce(randomDirection * randomForce, ForceMode.Impulse);
+            }
+        }
+
         AudioManager.Instance.PlayAt(AudioEvents.Instance.environment_shatterVase, transform.position);
     }
 

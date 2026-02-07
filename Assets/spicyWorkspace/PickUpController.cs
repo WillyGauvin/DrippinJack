@@ -118,7 +118,7 @@ public class PickUpController : MonoBehaviour
         {   
             if(!isSweating)
             {   
-                if(heldItem.wetMeterCounter > (maxSweat * 0.25f))
+                if(heldItem.wetMeterCounter > (maxSweat * 0.75f))
                 {
                     foreach (var emittorGameobject in sweatEmittors)
                     {   

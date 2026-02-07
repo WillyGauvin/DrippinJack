@@ -53,6 +53,7 @@ MonoBehaviour:
   wetMeterCounter: 0
   points: 10
   upperLevel: 0
+  isDelivered: 0
   intactObject: {fileID: 2087970549376945430}
   brokenObject: {fileID: 4301951962957130017}
   outline: {fileID: 4968546621734499600}
@@ -78,7 +79,6 @@ MonoBehaviour:
   - {fileID: 677397944326855543}
   - {fileID: 499634466498081424}
   - {fileID: 5408971754771902221}
-  audioSource: {fileID: 984227490184225368}
 --- !u!54 &8233205770066510921
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -519,8 +519,8 @@ Rigidbody:
   m_GameObject: {fileID: 114631230587757602}
   serializedVersion: 5
   m_Mass: 0.2
-  m_LinearDamping: 3
-  m_AngularDamping: 3
+  m_LinearDamping: 1
+  m_AngularDamping: 1
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -588,8 +588,8 @@ Rigidbody:
   m_GameObject: {fileID: 750204679867108588}
   serializedVersion: 5
   m_Mass: 0.2
-  m_LinearDamping: 3
-  m_AngularDamping: 3
+  m_LinearDamping: 1
+  m_AngularDamping: 1
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -652,8 +652,8 @@ Rigidbody:
   m_GameObject: {fileID: 3544498493287170073}
   serializedVersion: 5
   m_Mass: 0.2
-  m_LinearDamping: 3
-  m_AngularDamping: 3
+  m_LinearDamping: 1
+  m_AngularDamping: 1
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -706,8 +706,8 @@ Rigidbody:
   m_GameObject: {fileID: 3890701489729235459}
   serializedVersion: 5
   m_Mass: 0.2
-  m_LinearDamping: 3
-  m_AngularDamping: 3
+  m_LinearDamping: 1
+  m_AngularDamping: 1
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -760,8 +760,8 @@ Rigidbody:
   m_GameObject: {fileID: 3987051670344537493}
   serializedVersion: 5
   m_Mass: 0.2
-  m_LinearDamping: 3
-  m_AngularDamping: 3
+  m_LinearDamping: 1
+  m_AngularDamping: 1
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -834,8 +834,8 @@ Rigidbody:
   m_GameObject: {fileID: 5827256514710478943}
   serializedVersion: 5
   m_Mass: 0.2
-  m_LinearDamping: 3
-  m_AngularDamping: 3
+  m_LinearDamping: 1
+  m_AngularDamping: 1
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -893,8 +893,8 @@ Rigidbody:
   m_GameObject: {fileID: 8711850344560794284}
   serializedVersion: 5
   m_Mass: 0.2
-  m_LinearDamping: 3
-  m_AngularDamping: 3
+  m_LinearDamping: 1
+  m_AngularDamping: 1
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -947,8 +947,8 @@ Rigidbody:
   m_GameObject: {fileID: 8870701128816271197}
   serializedVersion: 5
   m_Mass: 0.2
-  m_LinearDamping: 3
-  m_AngularDamping: 3
+  m_LinearDamping: 1
+  m_AngularDamping: 1
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
