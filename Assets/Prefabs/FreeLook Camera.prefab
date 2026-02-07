@@ -65,8 +65,8 @@ MonoBehaviour:
   Lens:
     FieldOfView: 60.000004
     OrthographicSize: 5
-    NearClipPlane: 0.3
-    FarClipPlane: 1000
+    NearClipPlane: 0.01
+    FarClipPlane: 5000
     Dutch: 0
     ModeOverride: 0
     PhysicalProperties:
@@ -313,7 +313,7 @@ MonoBehaviour:
     MinimumOcclusionTime: 0
     CameraRadius: 0.5
     UseFollowTarget:
-      Enabled: 1
+      Enabled: 0
       YOffset: 4
     Strategy: 0
     MaximumEffort: 4
