@@ -14,29 +14,27 @@ public class VaseMaterialManager : MonoBehaviour
 
     public enum ColorType
     {
-        Red,
-        Blue,
-        Green,
         Yellow,
-        Purple,
         Orange,
+        Pink,
+        Purple,
+        Green
     }
 
     Color ColorFromType(ColorType type)
     {
         return type switch
         {
-            ColorType.Red => Red,
-            ColorType.Blue => Blue,
-            ColorType.Green => Green,
             ColorType.Yellow => Yellow,
-            ColorType.Purple => Purple,
             ColorType.Orange => Orange,
+            ColorType.Pink => Pink,
+            ColorType.Purple => Purple,
+            ColorType.Green => Green,
             _ => Color.white
         };
     }
 
-    [SerializeField] private Color Red, Blue, Green, Yellow, Purple, Orange;
+    [SerializeField] private Color Yellow, Orange, Pink, Purple, Green;
 
     private void Awake()
     {

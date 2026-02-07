@@ -2,6 +2,8 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using static VaseMaterialManager;
 
+[DefaultExecutionOrder(-1)]
+
 public class CarryItem : MonoBehaviour
 {   
     [Header("Item Stats")]
