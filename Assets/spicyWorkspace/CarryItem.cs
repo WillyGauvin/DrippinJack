@@ -41,6 +41,7 @@ public class CarryItem : MonoBehaviour
     public BoxCollider itemCollider;
     public Rigidbody rb;
 
+    private Material mainMat;
     public Color color;
     public Pattern pattern;
 
@@ -52,6 +53,7 @@ public class CarryItem : MonoBehaviour
         intactObject.SetActive(true);
         brokenObject.SetActive(false);
         outline.enabled = false;
+        mainMat = vaseRenderer.material;
     }
     // Update is called once per frame
     void Update()
@@ -68,11 +70,14 @@ public class CarryItem : MonoBehaviour
                 wetMeterCounter = 0;
             }
         }
-        if(health <= 0)
+        mainMat.SetFloat("_Wetness", wetMeterCounter/15);
+  
+
+        if (health <= 0)
         {
             isBroken = true;
         }
-        
+
     }
 
     private void BreakObject()
@@ -166,8 +171,6 @@ public class CarryItem : MonoBehaviour
     {
         this.pattern = pattern;
         this.color = color;
-
-        Material mainMat = vaseRenderer.material;
 
         ApplyPattern(mainMat, this.pattern);
         ApplyColor(mainMat, this.color);
