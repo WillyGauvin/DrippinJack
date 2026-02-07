@@ -62,6 +62,7 @@ public class EndGameManager : MonoBehaviour
         List<CarryItem> brokenItems = GameFlowManager.Instance.brokenItems;
 
         bool allItemsBroken = GameFlowManager.Instance.allItemsBroken;
+        bool allItemsDelivered = GameFlowManager.Instance.allItemsDelivered;
         int itemsOffList = 0;
         int itemOffListPoints = 0;
         int otherItems = 0;
@@ -104,7 +105,7 @@ public class EndGameManager : MonoBehaviour
         int totalScore = itemOffListPoints + otherItemsPoints - destroyedItemsPoints;
 
     
-        gameRecap.ShowStats(allItemsBroken, itemsOffList, itemOffListPoints, otherItems, otherItemsPoints, destroyedItems, destroyedItemsPoints, itemsToDeliver.Count, bonus, totalScore);
+        gameRecap.ShowStats(allItemsBroken, allItemsDelivered, itemsOffList, itemOffListPoints, otherItems, otherItemsPoints, destroyedItems, destroyedItemsPoints, itemsToDeliver.Count, bonus, totalScore);
         //Show how many items they stole
         //How many were on the list
         //Bonus points for getting everything on the list
