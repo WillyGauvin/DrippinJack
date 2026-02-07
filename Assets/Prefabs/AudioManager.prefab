@@ -61,9 +61,11 @@ MonoBehaviour:
   <gameMusic>k__BackingField:
     audioClips: []
     mixerType: 1
+    volume: 1
   <menuMusic>k__BackingField:
     audioClips: []
     mixerType: 1
+    volume: 1
   <environment_shatterVase>k__BackingField:
     audioClips:
     - {fileID: 8300000, guid: 8cbd7b48cd4fe1d48b0c3d3b47de8333, type: 3}
@@ -71,40 +73,53 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 3bb7a3a5b67277244a8fb645809680b7, type: 3}
     - {fileID: 8300000, guid: ebb5397420ee80f4d91b3de08da85946, type: 3}
     mixerType: 2
+    volume: 2
   <environment_alarm>k__BackingField:
-    audioClips: []
+    audioClips:
+    - {fileID: 8300000, guid: bd7ac8872ddbe6549b41e5f312e7ebfb, type: 3}
     mixerType: 2
+    volume: 1
   <environment_sweatDroplets>k__BackingField:
     audioClips: []
     mixerType: 2
+    volume: 1
   <environment_sweatPuddle>k__BackingField:
     audioClips: []
     mixerType: 2
+    volume: 1
   <environment_hitWall>k__BackingField:
     audioClips:
     - {fileID: 8300000, guid: 193f58c2e5436e240a523ad793798ae7, type: 3}
     - {fileID: 8300000, guid: 976a64d2d40248c428c49859bb89000a, type: 3}
     - {fileID: 8300000, guid: 46f7b91b369cb354bbb231758fc464e9, type: 3}
     mixerType: 2
+    volume: 2
   <environment_deliverItem>k__BackingField:
     audioClips:
     - {fileID: 8300000, guid: 0ae19c3570c002045a4ef414cd08c1c1, type: 3}
     mixerType: 2
+    volume: 2
   <voices_fallDown>k__BackingField:
     audioClips: []
     mixerType: 2
+    volume: 1
   <voices_pickUp>k__BackingField:
     audioClips: []
     mixerType: 2
+    volume: 1
   <voices_drop>k__BackingField:
     audioClips: []
     mixerType: 2
+    volume: 1
   <voices_slipping>k__BackingField:
     audioClips: []
     mixerType: 2
+    volume: 1
   <voices_aboutToDrop>k__BackingField:
     audioClips: []
     mixerType: 2
+    volume: 1
   <ui_Click>k__BackingField:
     audioClips: []
     mixerType: 3
+    volume: 1

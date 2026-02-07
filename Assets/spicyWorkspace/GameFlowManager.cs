@@ -27,6 +27,7 @@ public class GameFlowManager : MonoBehaviour
     [SerializeField] private int maxUpperLevelItemsInHeist = 2;
     [SerializeField] private int minUpperLevelItemsInHeist = 1;
     [SerializeField] private int totalItemsInHeist = 5;
+    private float previousTime = 420f;
 
     private void Awake()
     {
@@ -39,7 +40,6 @@ public class GameFlowManager : MonoBehaviour
     }
     void Start()
     {
-
         allItems = Object.FindObjectsByType<CarryItem>(FindObjectsSortMode.None).ToList();
 
         Shuffle(allItems);
@@ -115,7 +115,7 @@ public class GameFlowManager : MonoBehaviour
 
     private void TimerUpdate(float deltaTime)
     {   
-       timeLimit -= deltaTime;
+        timeLimit -= deltaTime;
         if (timeLimit < 0f) timeLimit = 0f;
 
         PushTimerToUI();
@@ -131,12 +131,17 @@ public class GameFlowManager : MonoBehaviour
     {
         if(uiManager != null)
         {
+            if (previousTime > 30f && timeLimit <= 30.0f)
+            {
+                AudioManager.Instance.PlayAt(AudioEvents.Instance.environment_alarm, Vector3.zero, 0.0f);
+            }
+            previousTime = timeLimit;
             bool alarmSoon = timeLimit <= 30f && timeLimit > 0f;
             uiManager.SetTimer(timeLimit, alarmSoon);
         }
     }
 
-    private void PushItemListToUI()
+    public void PushItemListToUI()
     {
         uiManager.SetItemList(itemsToDeliver, deliveredItems);
     }

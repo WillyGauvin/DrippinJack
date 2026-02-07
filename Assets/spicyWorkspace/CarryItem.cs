@@ -57,7 +57,14 @@ public class CarryItem : MonoBehaviour
         intactObject.SetActive(true);
         brokenObject.SetActive(false);
         outline.enabled = false;
-        mainMat = vaseRenderer.material;
+
+        mainMat = new Material(vaseRenderer.sharedMaterial);
+        vaseRenderer.material = mainMat;
+
+        foreach (Renderer r in fragmentRenderers)
+        {
+            r.material = mainMat;
+        }
     }
     // Update is called once per frame
     void Update()
@@ -176,13 +183,8 @@ public class CarryItem : MonoBehaviour
         this.pattern = pattern;
         this.color = color;
 
-        ApplyPattern(mainMat, this.pattern);
-        ApplyColor(mainMat, this.color);
-
-        foreach (Renderer r in fragmentRenderers)
-        {
-            r.material = mainMat;
-        }
+        ApplyPattern(mainMat, pattern);
+        ApplyColor(mainMat, color);
     }
 
     void ApplyPattern(Material mat, Pattern pattern)

@@ -39,6 +39,7 @@ public class VaseMaterialManager : MonoBehaviour
     private void Awake()
     {
         AssignPatternsAndColors();
+        GameFlowManager.Instance?.PushItemListToUI();
     }
 
     void AssignPatternsAndColors()

@@ -21,7 +21,7 @@ public class AudioManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
-    public void PlayAt(AudioContainer container, Vector3 position, float spacialBlend = 1.0f, float volume = 1f, float minDistance = 1f, float maxDistance = 7f)
+    public void PlayAt(AudioContainer container, Vector3 position, float spacialBlend = 1.0f, float minDistance = 10f, float maxDistance = 15f)
     {
         GameObject go = new GameObject("OneShotAudio");
         go.transform.position = position;
@@ -32,7 +32,7 @@ public class AudioManager : MonoBehaviour
         src.clip = clip;
         src.outputAudioMixerGroup = GetGroup(container.mixerType);
         src.spatialBlend = spacialBlend;
-        src.volume = volume;
+        src.volume = container.volume;
         src.minDistance = minDistance;
         src.maxDistance = maxDistance;
 

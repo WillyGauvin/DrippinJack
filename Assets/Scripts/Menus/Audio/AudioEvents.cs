@@ -16,6 +16,8 @@ public class AudioContainer
 
     public MixerGroupType mixerType = MixerGroupType.SFX;
 
+    public int volume = 1;
+
     public AudioClip GetClip(int index = -1)
     {
         AudioClip clip = null;
