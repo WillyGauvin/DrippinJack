@@ -12,6 +12,7 @@ public class GameFlowManager : MonoBehaviour
     public bool escaped = false;
     public bool isGameStarted = false;
     public bool allItemsBroken = false;
+    public bool allItemsDelivered = false;
 
     [Header("Score")]
     [SerializeField]public float totalPoints =  0f;
@@ -95,6 +96,17 @@ public class GameFlowManager : MonoBehaviour
         {   
             allItemsBroken = true;
             isGameOver = true;
+            EndGameManager.Instance.EndGame();
+        }
+        if(allItems.Count == deliveredItems.Count + brokenItems.Count)
+        {         
+            isGameOver = true;
+            EndGameManager.Instance.EndGame();
+        }
+        if(allItems.Count == deliveredItems.Count)
+        {
+            isGameOver = true;
+            allItemsDelivered = true;
             EndGameManager.Instance.EndGame();
         }
     }
