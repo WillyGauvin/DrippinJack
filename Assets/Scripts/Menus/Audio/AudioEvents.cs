@@ -47,6 +47,7 @@ public class AudioEvents : MonoBehaviour
     [field: Header("Music")]
     [field: SerializeField] public AudioContainer gameMusic { get; private set; }
     [field: SerializeField] public AudioContainer menuMusic { get; private set; }
+    [field: SerializeField] public AudioContainer gameEndMusic { get; private set; }
 
     [field: Header("Environment")]
     [field: SerializeField] public AudioContainer environment_shatterVase { get; private set; }

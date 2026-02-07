@@ -66,6 +66,11 @@ MonoBehaviour:
     audioClips: []
     mixerType: 1
     volume: 1
+  <gameEndMusic>k__BackingField:
+    audioClips:
+    - {fileID: 8300000, guid: 70dc1ca62f7b04048a2e4c47f334aba6, type: 3}
+    mixerType: 1
+    volume: 1
   <environment_shatterVase>k__BackingField:
     audioClips:
     - {fileID: 8300000, guid: 8cbd7b48cd4fe1d48b0c3d3b47de8333, type: 3}
