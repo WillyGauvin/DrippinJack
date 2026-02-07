@@ -336,6 +336,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 925306f5c65b19941825d388e71a7554, type: 3}
+--- !u!1 &4211012116346536996 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2842562561898262075, guid: 925306f5c65b19941825d388e71a7554, type: 3}
+  m_PrefabInstance: {fileID: 2090315243450706463}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &9137091422973168282 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7192022787087868037, guid: 925306f5c65b19941825d388e71a7554, type: 3}
@@ -1421,7 +1426,7 @@ MonoBehaviour:
   sweatMaxSpeed: 8
   sweatFriction: 0
   sweatReverseResistance: 0
-  freeSlopeAngle: 10
+  freeSlopeAngle: 14
   heavySlopeAngle: 20
   maxSlopeSpeedMultiplier: 0.5
   slideSlope: 20
@@ -1609,8 +1614,13 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4096
   isPodiumUsed: 0
+  cannotPickUp: 0
+  sweatEmittors:
+  - {fileID: 4211012116346536996}
+  - {fileID: 4822367597860282699}
+  outlinedItem: {fileID: 0}
   isHolding: 0
-  maxSweat: 15
+  maxSweat: 50
   pickUpRange: 1.5
   facingDotThreshold: 0.3
   minFacingDistance: 0.6
@@ -2484,5 +2494,10 @@ PrefabInstance:
 --- !u!4 &455286667779436533 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7192022787087868037, guid: 925306f5c65b19941825d388e71a7554, type: 3}
+  m_PrefabInstance: {fileID: 7322486106574147440}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &4822367597860282699 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2842562561898262075, guid: 925306f5c65b19941825d388e71a7554, type: 3}
   m_PrefabInstance: {fileID: 7322486106574147440}
   m_PrefabAsset: {fileID: 0}

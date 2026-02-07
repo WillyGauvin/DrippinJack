@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 [DefaultExecutionOrder(-50)]
@@ -11,17 +12,17 @@ public class PickUpController : MonoBehaviour
     [SerializeField] Transform holdArea;
     [SerializeField] private LayerMask CarryLayer;
     public bool isPodiumUsed;
-    
-
+    public bool cannotPickUp = false;
+    bool isSweating = false;
+    public List<GameObject> sweatEmittors = new List<GameObject>();
     private CarryItem heldItem;
-    private CarryItem outlinedItem;
+    public CarryItem outlinedItem;
     public bool isHolding = false;
-    [SerializeField] private float maxSweat = 15f;
+    [SerializeField] private float maxSweat = 45f;
     [Header("Placement Settings")]
     [SerializeField] private float pickUpRange = 1.5f;
     [SerializeField] private float facingDotThreshold = 0.3f;
     [SerializeField] private float minFacingDistance = 0.6f;
-
     private float dot;
     private bool canPlaceObject = false;
     [HideInInspector] public GameObject objectPlacement = null;
@@ -33,6 +34,7 @@ public class PickUpController : MonoBehaviour
     {
         if (Instance == null)
             Instance = this;
+
     }
 
     private void OnEnable()
@@ -68,9 +70,20 @@ public class PickUpController : MonoBehaviour
         }
 
         if(!isHolding)
-        {
-        RaycastHit hit;
-        CarryItem nearbyItem = null;
+        {   
+            if(isSweating)
+            {
+                foreach (var emittorGameobject in sweatEmittors)
+                {   
+                    Debug.Log("Not Sweating!");
+                    emittorGameobject.SetActive(false);
+                    isSweating = false;
+                }
+
+            }
+
+            RaycastHit hit;
+            CarryItem nearbyItem = null;
             if (Physics.SphereCast(transform.position + (Vector3.up * 1.2f), 0.5f, transform.forward, out hit, pickUpRange, CarryLayer))
             {   
                 nearbyItem = hit.transform.GetComponent<CarryItem>();
@@ -100,8 +113,27 @@ public class PickUpController : MonoBehaviour
             outlinedItem.outline.enabled = false;
             outlinedItem = null;
         }
-    
-        
+
+        if(isHolding)
+        {   
+            if(!isSweating)
+            {   
+                if(heldItem.wetMeterCounter > (maxSweat * 0.25f))
+                {
+                    foreach (var emittorGameobject in sweatEmittors)
+                    {   
+                        Debug.Log("Sweating!") ;
+                        emittorGameobject.SetActive(true);
+                        
+                        isSweating = true;
+                    }
+                }
+            }
+            if(heldItem.wetMeterCounter >= maxSweat)
+            {
+                DropObject();
+            }
+        }
 
     }
 
@@ -124,18 +156,6 @@ public class PickUpController : MonoBehaviour
             dot = 1f; 
         }
         return dist <= minFacingDistance || dot >= facingDotThreshold;
-    }
-
-
-    void FixedUpdate()
-    {
-        if(isHolding)
-        {   
-            if(heldItem.wetMeterCounter >= maxSweat)
-            {
-                DropObject();
-            }
-        }
     }
 
     void PickUpObject(GameObject pickObj)
@@ -190,7 +210,8 @@ public class PickUpController : MonoBehaviour
     }
 
     private void Interact()
-    {
+    {   
+        
         if (heldItem)
         {
             if (canPlaceObject)
@@ -206,7 +227,7 @@ public class PickUpController : MonoBehaviour
         {
             if(outlinedItem != null)
             {   
-
+                if(cannotPickUp) return;
                 PickUpObject(outlinedItem.gameObject);
                 
             }

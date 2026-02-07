@@ -107,7 +107,7 @@ public class CarryItem : MonoBehaviour
         {
             GameFlowManager.Instance.UnregisterItem(this);
         }
-
+        wetMeterCounter = 0;
         AudioManager.Instance.PlayAt(AudioEvents.Instance.environment_shatterVase, transform.position);
     }
 
