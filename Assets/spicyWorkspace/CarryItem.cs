@@ -91,6 +91,8 @@ public class CarryItem : MonoBehaviour
         {
             GameFlowManager.Instance.UnregisterItem(this);
         }
+
+        AudioManager.Instance.PlayAt(AudioEvents.Instance.environment_shatterVase, transform.position);
     }
 
     void OnCollisionEnter(Collision collider)

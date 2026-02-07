@@ -1,10 +1,20 @@
 using System;
 using UnityEngine;
 
+public enum MixerGroupType
+{
+    Master,
+    Music,
+    SFX,
+    UI
+}
+
 [Serializable]
 public class AudioContainer
 {
     public AudioClip[] audioClips;
+
+    public MixerGroupType mixerType = MixerGroupType.SFX;
 
     public AudioClip GetClip(int index = -1)
     {
