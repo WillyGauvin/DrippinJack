@@ -21,14 +21,16 @@ public class AudioManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
-    public void PlayAt(AudioClip clip, Vector3 position, MixerGroupType mixer, float volume = 1f, float minDistance = 1f, float maxDistance = 20f)
+    public void PlayAt(AudioContainer container, Vector3 position, float volume = 1f, float minDistance = 1f, float maxDistance = 20f)
     {
         GameObject go = new GameObject("OneShotAudio");
         go.transform.position = position;
 
+        AudioClip clip = container.GetClip();
+
         AudioSource src = go.AddComponent<AudioSource>();
         src.clip = clip;
-        src.outputAudioMixerGroup = GetGroup(mixer);
+        src.outputAudioMixerGroup = GetGroup(container.mixerType);
         src.spatialBlend = 1f;
         src.volume = volume;
         src.minDistance = minDistance;
@@ -73,12 +75,4 @@ public class AudioManager : MonoBehaviour
         Debug.LogWarning($"Mixer parameter '{exposedName}' not found!");
         return 1f; // default
     }
-}
-
-public enum MixerGroupType
-{
-    Master,
-    Music,
-    SFX,
-    UI
 }
