@@ -42,7 +42,7 @@ public class GameRecapMenu : MonoBehaviour
         yield return new WaitForSecondsRealtime(1.0f);
         brokenItemsText.text = $"Broken Pieces: {brokenItems} \n";
         yield return new WaitForSecondsRealtime(0.5f);
-        brokenItemsText.text += $"{destroyedItemsPoints}";
+        brokenItemsText.text += $"-{destroyedItemsPoints}";
 
         yield return new WaitForSecondsRealtime(0.5f);
         bonusText.gameObject.SetActive(true);
