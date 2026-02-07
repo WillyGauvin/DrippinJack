@@ -139,7 +139,8 @@ public class GameFlowManager : MonoBehaviour
         if(deliveredItems.Contains(item)) return;
 
         if (item.isBroken)
-        {
+        {   
+            Debug.Log($"Registered broken item: {item.name}");
             brokenItems.Add(item);
             PushItemListToUI();
             return;
