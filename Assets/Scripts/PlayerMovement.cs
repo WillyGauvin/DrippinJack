@@ -108,42 +108,52 @@ public class PlayerMovement : MonoBehaviour
                 break;
         }
 
-        // Surface modifiers
+        // Conditional surface modifier
         if (surfaceState == SurfaceState.Sweat)
         {
-            leanForce = sweatLeanForce;
-            maxSpeed = sweatMaxSpeed;
-            friction = sweatFriction;
-            reverseResistance = sweatReverseResistance;
+            float speed = GetGroundSpeed();
+
+            if (speed > 2f)
+            {
+                leanForce = sweatLeanForce;
+                maxSpeed = sweatMaxSpeed;
+                friction = sweatFriction;
+                reverseResistance = sweatReverseResistance;
+            }
         }
     }
+
+    float GetGroundSpeed()
+    {
+        Vector3 vel = rb.linearVelocity;
+        vel.y = 0f;
+        return vel.magnitude;
+    }
+
 
 
     public void OnPickupItem()
     {
         baseState = BaseMovementState.Carry;
-        ApplyMovementStats();
     }
 
     public void OnDropItem()
     {
         baseState = BaseMovementState.Regular;
-        ApplyMovementStats();
     }
     public void OnEnterSweat()
     {
         surfaceState = SurfaceState.Sweat;
-        ApplyMovementStats();
     }
 
     public void OnExitSweat()
     {
         surfaceState = SurfaceState.Normal;
-        ApplyMovementStats();
     }
 
     private void FixedUpdate()
     {
+        ApplyMovementStats();
         MoveWithInertia();
     }
 
@@ -163,10 +173,11 @@ public class PlayerMovement : MonoBehaviour
 
         Vector3 velocity = rb.linearVelocity;
 
-        Vector3 horizontalVel = new Vector3(velocity.x,0f,velocity.z);
+        Vector3 slopeVelocity = Vector3.ProjectOnPlane(velocity, groundNormal);
+        float slopeSpeed = slopeVelocity.magnitude;
 
         // Calculate how much speed is above max
-        excessSpeed = Mathf.Max(0f, horizontalVel.magnitude - maxSpeed);
+        excessSpeed = Mathf.Max(0f, slopeSpeed - maxSpeed);
 
         Vector3 leanDir = forward * input.y + right * input.x;
 
@@ -179,9 +190,6 @@ public class PlayerMovement : MonoBehaviour
             slopeMoveDir.Normalize();
 
         bool movingDownhill = false;
-
-        Vector3 slopeVelocity =
-            Vector3.ProjectOnPlane(rb.linearVelocity, groundNormal);
 
         if (slopeVelocity.sqrMagnitude > 0.01f)
         {
@@ -212,7 +220,7 @@ public class PlayerMovement : MonoBehaviour
             float allowedSpeed = maxSpeed + excessSpeed;
 
             float speedFactor = Mathf.Clamp01(
-                (allowedSpeed - horizontalVel.magnitude) / maxSpeed
+                (allowedSpeed - slopeSpeed) / maxSpeed
             );
 
             float momentumDot = velocity.sqrMagnitude > 0.01f
@@ -234,11 +242,11 @@ public class PlayerMovement : MonoBehaviour
 
             float frictionMultiplier = movingDownhill ? Mathf.Lerp(0.6f, 0.1f, downhillFactor) : 1f;
 
-            rb.AddForce(-velocity * friction * frictionMultiplier, ForceMode.Acceleration);
+            rb.AddForce(-slopeVelocity * friction * frictionMultiplier, ForceMode.Acceleration);
         }
 
         //Slope Gravity
-        if (isGrounded)
+        if (isGrounded && slopeAngle > freeSlopeAngle)
         {
             Vector3 gravityAlongSlope = Vector3.ProjectOnPlane(Physics.gravity, groundNormal);
 

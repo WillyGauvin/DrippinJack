@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Rendering;
 using static VaseMaterialManager;
@@ -12,6 +13,7 @@ public class CarryItem : MonoBehaviour
     [SerializeField] public int points = 10;
 
     public bool upperLevel = false;
+    public bool isDelivered = false;
 
     public float Health
     {
@@ -21,7 +23,7 @@ public class CarryItem : MonoBehaviour
             if (value != health)
             {
                 health = value;
-                if (health <= 0)
+                if (health <= 0 && !isDelivered)
                 {
                     BreakObject();
                 }
@@ -197,10 +199,4 @@ public class CarryItem : MonoBehaviour
     {
         mat.SetColor("_Tint", color);
     }
-
-
-
-
-
-
 }

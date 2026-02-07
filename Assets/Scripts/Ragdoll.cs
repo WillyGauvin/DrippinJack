@@ -100,6 +100,8 @@ public class Ragdoll : MonoBehaviour
 
         currentState = RagdollState.Ragdoll;
         timeToWakeUp = Random.Range(minTimeToWakeUp, maxTimeToWakeUp);
+
+        AudioManager.Instance.PlayAt(AudioEvents.Instance.environment_hitWall, hitPoint);
     }
 
     private Rigidbody FindHitRigidbody(Vector3 hitPoint)

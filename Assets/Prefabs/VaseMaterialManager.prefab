@@ -44,9 +44,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d57f71f8bad1d744aadc1ae8736fb41c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VaseMaterialManager
-  Red: {r: 1, g: 0, b: 0, a: 1}
-  Blue: {r: 0, g: 0.08543253, b: 1, a: 1}
-  Green: {r: 0.17243624, g: 1, b: 0, a: 1}
-  Yellow: {r: 0.93859005, g: 1, b: 0, a: 1}
-  Purple: {r: 1, g: 0, b: 0.7783561, a: 1}
-  Orange: {r: 1, g: 0.6604271, b: 0, a: 1}
+  Yellow: {r: 1, g: 0.84705883, b: 0, a: 1}
+  Orange: {r: 1, g: 0.54901963, b: 0, a: 1}
+  Pink: {r: 0.9098039, g: 0.24313726, b: 0.54901963, a: 1}
+  Purple: {r: 0.48235294, g: 0.17254902, b: 0.7490196, a: 1}
+  Green: {r: 0.6509804, g: 0.8862745, b: 0.18039216, a: 1}

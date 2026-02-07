@@ -80,6 +80,16 @@ MonoBehaviour:
   <environment_sweatPuddle>k__BackingField:
     audioClips: []
     mixerType: 2
+  <environment_hitWall>k__BackingField:
+    audioClips:
+    - {fileID: 8300000, guid: 193f58c2e5436e240a523ad793798ae7, type: 3}
+    - {fileID: 8300000, guid: 976a64d2d40248c428c49859bb89000a, type: 3}
+    - {fileID: 8300000, guid: 46f7b91b369cb354bbb231758fc464e9, type: 3}
+    mixerType: 2
+  <environment_deliverItem>k__BackingField:
+    audioClips:
+    - {fileID: 8300000, guid: 0ae19c3570c002045a4ef414cd08c1c1, type: 3}
+    mixerType: 2
   <voices_fallDown>k__BackingField:
     audioClips: []
     mixerType: 2

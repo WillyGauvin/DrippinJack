@@ -51,6 +51,8 @@ public class AudioEvents : MonoBehaviour
     [field: SerializeField] public AudioContainer environment_alarm { get; private set; }
     [field: SerializeField] public AudioContainer environment_sweatDroplets { get; private set; }
     [field: SerializeField] public AudioContainer environment_sweatPuddle { get; private set; }
+    [field: SerializeField] public AudioContainer environment_hitWall { get; private set; }
+    [field: SerializeField] public AudioContainer environment_deliverItem { get; private set; }
 
     [field: Header("Voices")]
     [field: SerializeField] public AudioContainer voices_fallDown { get; private set; }

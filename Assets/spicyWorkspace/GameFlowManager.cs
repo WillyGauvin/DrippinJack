@@ -155,9 +155,11 @@ public class GameFlowManager : MonoBehaviour
         }
 
         deliveredItems.Add(item);
+        AudioManager.Instance.PlayAt(AudioEvents.Instance.environment_deliverItem, item.transform.position, 0.0f);
+
         float earnedPoints;
-        
-        if(itemsToDeliver.Contains(item)){
+        item.isDelivered = true;
+        if (itemsToDeliver.Contains(item)){
 
             earnedPoints = item.points * 5;
         }
