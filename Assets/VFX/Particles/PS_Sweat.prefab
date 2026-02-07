@@ -26,7 +26,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2842562561898262075}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.77611285, y: 0.19109885, z: -0.14048342, w: 0.5842897}
+  m_LocalRotation: {x: -0.77611315, y: 0.19109957, z: -0.14047877, w: 0.58429027}
   m_LocalPosition: {x: 0.964, y: 3.31, z: 3.8}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -987,7 +987,7 @@ ParticleSystem:
         m_Curve:
         - serializedVersion: 3
           time: 0
-          value: 1
+          value: 0.8
           inSlope: 0
           outSlope: 0
           tangentMode: 0
@@ -995,8 +995,8 @@ ParticleSystem:
           inWeight: 0.33333334
           outWeight: 0.33333334
         - serializedVersion: 3
-          time: 1
-          value: 0.1
+          time: 0.68032837
+          value: 0
           inSlope: -2.0315022
           outSlope: -2.0315022
           tangentMode: 0
