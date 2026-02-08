@@ -30,6 +30,7 @@ public class EndGameManager : MonoBehaviour
         TimeManager.Instance.SetTarget(0.0f, 0.0f, TimeManager.TimeType.Pause);
         endGamePanel.SetActive(true);
         ShowStats();
+        AudioManager.Instance.PlayAt(AudioEvents.Instance.gameEndMusic, Vector3.zero, 0.0f);
     }
 
     private void OnEnable()
