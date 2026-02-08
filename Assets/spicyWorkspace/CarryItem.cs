@@ -82,7 +82,7 @@ public class CarryItem : MonoBehaviour
                 wetMeterCounter = 0;
             }
         }
-        mainMat.SetFloat("_Wetness", wetMeterCounter/15);
+        mainMat.SetFloat("_Wetness", wetMeterCounter/30);
   
 
         if (health <= 0)
