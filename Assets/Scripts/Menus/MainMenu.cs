@@ -22,8 +22,8 @@ public class MainMenu : MonoBehaviour
 #if UNITY_WEBGL
        quit.gameObject.SetActive(false);
 #endif
-#if !DEVELOPMENT_BUILD
-        //testLevels.gameObject.SetActive(false);
+#if !UNITY_EDITOR
+        testLevels.gameObject.SetActive(false);
 #endif
 
         settingsMenu.SetActive(false);

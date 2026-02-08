@@ -9,6 +9,8 @@ public class MusicManager : MonoBehaviour
     [SerializeField] private AudioSource musicSource;
     public float fadeDuration = 1.0f;
 
+    public bool hasGameEnded = false;
+
     private void Awake()
     {
         // Singleton pattern
@@ -33,7 +35,7 @@ public class MusicManager : MonoBehaviour
 
     private void UpdateAudio()
     {
-        if (musicSource == null) return;
+        if (musicSource == null || hasGameEnded) return;
 
         float current = TimeManager.Instance.GetTimeScale();
 

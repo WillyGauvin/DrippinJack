@@ -27,6 +27,7 @@ public class EndGameManager : MonoBehaviour
 
     public void EndGame()
     {
+        MusicManager.Instance.hasGameEnded = true;
         TimeManager.Instance.SetTarget(0.0f, 0.0f, TimeManager.TimeType.Pause);
         endGamePanel.SetActive(true);
         ShowStats();
