@@ -58,13 +58,14 @@ public void ShowStats(bool allItemsBroken, bool allItemsDelivered, int itemsOffL
             yield return new WaitForSecondsRealtime(0.5f);
             mainItemsText.text = $"Heist items: {itemsOffList}/{totalItemsOnList} \n";
            yield return new WaitForSecondsRealtime(0.5f);
+            mainItemsText.text += $"Points: {itemsOffListPoints}";
 
             otherItemsText.gameObject.SetActive(true);
             otherItemsText.text = $"Other Pieces Taken: ?";
             yield return new WaitForSecondsRealtime(1.0f);
             otherItemsText.text = $"Other Pieces Taken: {otherItems} \n";
             yield return new WaitForSecondsRealtime(0.5f);
-            otherItemsText.text += $"{otherItemsPoints}";
+            otherItemsText.text += $"Points: {otherItemsPoints}";
             yield return new WaitForSecondsRealtime(0.5f);
 
             brokenItemsText.gameObject.SetActive(true);
@@ -72,8 +73,7 @@ public void ShowStats(bool allItemsBroken, bool allItemsDelivered, int itemsOffL
             yield return new WaitForSecondsRealtime(1.0f);
             brokenItemsText.text = $"Broken Pieces: {brokenItems} \n";
             yield return new WaitForSecondsRealtime(0.5f);
-            brokenItemsText.text += $"-{destroyedItemsPoints}";
-            yield return new WaitForSecondsRealtime(0.5f);
+
 
             bonusText.gameObject.SetActive(true);
             bonusText.text = "Heist List Achieved Bonus: ?";
@@ -93,7 +93,7 @@ public void ShowStats(bool allItemsBroken, bool allItemsDelivered, int itemsOffL
             yield return new WaitForSecondsRealtime(1.0f);
             mainItemsText.text = $"Total Heist Items Taken: {itemsOffList}/{totalItemsOnList} \n";
             yield return new WaitForSecondsRealtime(0.5f);
-            mainItemsText.text += $"{itemsOffListPoints}";
+            mainItemsText.text += $"Points: {itemsOffListPoints}";
 
             yield return new WaitForSecondsRealtime(0.5f);
             otherItemsText.gameObject.SetActive(true);
@@ -101,7 +101,7 @@ public void ShowStats(bool allItemsBroken, bool allItemsDelivered, int itemsOffL
             yield return new WaitForSecondsRealtime(1.0f);
             otherItemsText.text = $"Other Pieces Taken: {otherItems} \n";
             yield return new WaitForSecondsRealtime(0.5f);
-            otherItemsText.text += $"{otherItemsPoints}";
+            otherItemsText.text += $"Points: {otherItemsPoints}";
 
             yield return new WaitForSecondsRealtime(0.5f);
             brokenItemsText.gameObject.SetActive(true);
@@ -109,7 +109,7 @@ public void ShowStats(bool allItemsBroken, bool allItemsDelivered, int itemsOffL
             yield return new WaitForSecondsRealtime(1.0f);
             brokenItemsText.text = $"Broken Pieces: {brokenItems} \n";
             yield return new WaitForSecondsRealtime(0.5f);
-            brokenItemsText.text += $"-{destroyedItemsPoints}";
+          
 
             yield return new WaitForSecondsRealtime(0.5f);
             bonusText.gameObject.SetActive(true);
