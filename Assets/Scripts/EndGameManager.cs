@@ -102,7 +102,7 @@ public class EndGameManager : MonoBehaviour
         itemOffListPoints *= itemsOffList ;
         otherItemsPoints *= otherItems ;
         destroyedItemsPoints *= destroyedItems;
-        int totalScore = itemOffListPoints + otherItemsPoints - destroyedItemsPoints;
+        int totalScore = itemOffListPoints + otherItemsPoints;
 
     
         gameRecap.ShowStats(allItemsBroken, allItemsDelivered, itemsOffList, itemOffListPoints, otherItems, otherItemsPoints, destroyedItems, destroyedItemsPoints, itemsToDeliver.Count, bonus, totalScore);
