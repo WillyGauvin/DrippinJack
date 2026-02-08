@@ -35,7 +35,7 @@ public class MusicManager : MonoBehaviour
 
     private void UpdateAudio()
     {
-        if (musicSource == null || hasGameEnded) return;
+        if (musicSource == null) return;  //|| hasGameEnded) return;
 
         float current = TimeManager.Instance.GetTimeScale();
 

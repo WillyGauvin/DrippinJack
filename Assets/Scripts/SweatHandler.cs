@@ -56,6 +56,7 @@ public class SweatHandler : MonoBehaviour
     {
         SweatPuddle puddle = Object.Instantiate(sweatPuddlePrefab, position, Quaternion.identity).GetComponent<SweatPuddle>();
         puddle.Init(this);
+        AudioManager.Instance.PlayAt(AudioEvents.Instance.environment_sweatPuddle, puddle.gameObject.transform.position);
     }
 
     public void PlayerEnteredPuddle(SweatPuddle puddle)
