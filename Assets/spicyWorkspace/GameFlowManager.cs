@@ -92,18 +92,18 @@ public class GameFlowManager : MonoBehaviour
         {
             TimerUpdate(Time.deltaTime);
         }
-        if(allItems.Count == brokenItems.Count)
+        if(allItems.Count == brokenItems.Count && !isGameOver)
         {   
             allItemsBroken = true;
             isGameOver = true;
             EndGameManager.Instance.EndGame();
         }
-        if(allItems.Count == deliveredItems.Count + brokenItems.Count)
+        if(allItems.Count == deliveredItems.Count + brokenItems.Count && !isGameOver)
         {         
             isGameOver = true;
             EndGameManager.Instance.EndGame();
         }
-        if(allItems.Count == deliveredItems.Count)
+        if(allItems.Count == deliveredItems.Count && !isGameOver)
         {
             isGameOver = true;
             allItemsDelivered = true;
@@ -163,7 +163,7 @@ public class GameFlowManager : MonoBehaviour
         if(item == null) return;
         if(deliveredItems.Contains(item)) return;
 
-        if (item.isBroken)
+        if (item.isBroken && !brokenItems.Contains(item))
         {   
             Debug.Log($"Registered broken item: {item.name}");
             brokenItems.Add(item);
