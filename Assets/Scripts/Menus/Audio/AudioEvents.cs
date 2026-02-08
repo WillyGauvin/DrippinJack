@@ -16,7 +16,7 @@ public class AudioContainer
 
     public MixerGroupType mixerType = MixerGroupType.SFX;
 
-    public int volume = 1;
+    public float volume = 1.0f;
 
     public AudioClip GetClip(int index = -1)
     {
@@ -56,6 +56,7 @@ public class AudioEvents : MonoBehaviour
     [field: SerializeField] public AudioContainer environment_sweatPuddle { get; private set; }
     [field: SerializeField] public AudioContainer environment_hitWall { get; private set; }
     [field: SerializeField] public AudioContainer environment_deliverItem { get; private set; }
+    [field: SerializeField] public AudioContainer environment_pickupVase { get; private set; }
 
     [field: Header("Voices")]
     [field: SerializeField] public AudioContainer voices_fallDown { get; private set; }

@@ -85,11 +85,17 @@ MonoBehaviour:
     mixerType: 2
     volume: 1
   <environment_sweatDroplets>k__BackingField:
-    audioClips: []
+    audioClips:
+    - {fileID: 8300000, guid: a83dd314f97d5ec4ab42acb3b9a8fb08, type: 3}
+    - {fileID: 8300000, guid: 66ea2a55727e3d544830d36bc2013991, type: 3}
+    - {fileID: 8300000, guid: 5903ad29e8753764bbf068748990efcb, type: 3}
     mixerType: 2
     volume: 1
   <environment_sweatPuddle>k__BackingField:
-    audioClips: []
+    audioClips:
+    - {fileID: 8300000, guid: 82afb44aa8607bf42adaaedb786f527e, type: 3}
+    - {fileID: 8300000, guid: cdba23fd96577644081c3c39de66ed6a, type: 3}
+    - {fileID: 8300000, guid: c06d058693f1d9d47bf359e190cec5b8, type: 3}
     mixerType: 2
     volume: 1
   <environment_hitWall>k__BackingField:
@@ -104,6 +110,11 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 0ae19c3570c002045a4ef414cd08c1c1, type: 3}
     mixerType: 2
     volume: 2
+  <environment_pickupVase>k__BackingField:
+    audioClips:
+    - {fileID: 8300000, guid: 018254fb57d11ac44b0a7ae280773a44, type: 3}
+    mixerType: 2
+    volume: 0.5
   <voices_fallDown>k__BackingField:
     audioClips: []
     mixerType: 2

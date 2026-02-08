@@ -126,6 +126,8 @@ public class PickUpController : MonoBehaviour
                         emittorGameobject.SetActive(true);
                         
                         isSweating = true;
+
+                        AudioManager.Instance.PlayAt(AudioEvents.Instance.environment_sweatDroplets, transform.position);
                     }
                 }
             }
@@ -164,11 +166,14 @@ public class PickUpController : MonoBehaviour
 
         if(heldItem = pickObj.GetComponent<CarryItem>())
         {
+
             isHolding = true;
 
             heldItem.Hold(holdArea);
 
             OnPickup?.Invoke();
+
+            AudioManager.Instance.PlayAt(AudioEvents.Instance.environment_pickupVase, pickObj.transform.position);
         }
     }
 
