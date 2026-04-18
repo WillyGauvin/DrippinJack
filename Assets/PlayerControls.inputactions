@@ -97,6 +97,15 @@
                     "initialStateCheck": false
                 },
                 {
+                    "name": "BackwardsRagDoll",
+                    "type": "Button",
+                    "id": "b902d76c-0bc6-4ba5-a3e6-80b3fa1aff67",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
                     "name": "Pause",
                     "type": "Button",
                     "id": "59675f19-344c-4e50-9091-4ccdefef6ae0",
@@ -109,6 +118,15 @@
                     "name": "Interact",
                     "type": "Button",
                     "id": "99783c92-71cb-4784-847b-c24a055c7b0e",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Reset",
+                    "type": "Button",
+                    "id": "ddfe5a53-7b65-4f1d-99e4-965b502fcbaf",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -503,6 +521,17 @@
                 },
                 {
                     "name": "",
+                    "id": "1ce5a16f-c632-4d6d-b4c1-0d8bcf14177c",
+                    "path": "<Keyboard>/t",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "BackwardsRagDoll",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "4d842c1d-0d1c-4ae9-b54c-f0d9050c6861",
                     "path": "<Keyboard>/escape",
                     "interactions": "",
@@ -531,6 +560,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "Interact",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "c294f19b-67ef-4429-bad5-a0caea8a1831",
+                    "path": "<Keyboard>/y",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Reset",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

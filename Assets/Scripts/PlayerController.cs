@@ -29,6 +29,7 @@ public class PlayerController : MonoBehaviour
     public static event Action OnInteract;
 
     [SerializeField] private Ragdoll ragdoll;
+    [SerializeField] private Transform playerTransform;
 
     private void Awake()
     {
@@ -49,9 +50,11 @@ public class PlayerController : MonoBehaviour
         m_controller.Player.Move.performed += moveInputCallback;
         m_controller.Player.Move.canceled += moveInputCancelledCallback;
         m_controller.Player.Carry.performed += toggleMovementCallback;
-        m_controller.Player.RagDoll.performed += ToggleRagDoll;
+        m_controller.Player.RagDoll.performed += TriggerForwardRagdoll;
+        m_controller.Player.BackwardsRagDoll.performed += TriggerBackwardRagdoll;
         m_controller.Player.Pause.performed += pauseCallback;
         m_controller.Player.Interact.performed += interactCallback;
+        m_controller.Player.Reset.performed += ResetRagdoll;
     }
 
     private void OnDisable()
@@ -59,9 +62,11 @@ public class PlayerController : MonoBehaviour
         m_controller.Player.Move.performed -= moveInputCallback;
         m_controller.Player.Move.canceled -= moveInputCancelledCallback;
         m_controller.Player.Carry.performed -= toggleMovementCallback;
-        m_controller.Player.RagDoll.performed -= ToggleRagDoll;
+        m_controller.Player.RagDoll.performed -= TriggerForwardRagdoll;
+        m_controller.Player.BackwardsRagDoll.performed -= TriggerBackwardRagdoll;
         m_controller.Player.Pause.performed -= pauseCallback;
         m_controller.Player.Interact.performed -= interactCallback;
+        m_controller.Player.Reset.performed -= ResetRagdoll;
     }
 
     private void OnDestroy()
@@ -84,10 +89,19 @@ public class PlayerController : MonoBehaviour
         OnToggleMovement?.Invoke();
     }
 
-    private void ToggleRagDoll(InputAction.CallbackContext ctx)
+    private void TriggerForwardRagdoll(InputAction.CallbackContext ctx)
+    {
+        ToggleRagDoll(1.0f);
+    }
+
+    private void TriggerBackwardRagdoll(InputAction.CallbackContext ctx)
+    {
+        ToggleRagDoll(-1.0f);
+    }
+    private void ToggleRagDoll(float forward)
     {
 #if UNITY_EDITOR
-        ragdoll.TriggerRagdoll(Vector3.right * 5.0f, ragdoll.transform.position + Vector3.up);
+        ragdoll.TriggerRagdoll(Vector3.right * 5.0f * forward, ragdoll.transform.position + Vector3.up);
 #endif
     }
 
@@ -116,5 +130,11 @@ public class PlayerController : MonoBehaviour
     private void Interact()
     {
         OnInteract?.Invoke();
+    }
+
+    private void ResetRagdoll(InputAction.CallbackContext ctx)
+    {
+        playerTransform.rotation = Quaternion.identity;
+        playerTransform.position = new Vector3(0, -1, 0);
     }
 }

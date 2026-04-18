@@ -20,7 +20,6 @@ public class Ragdoll : MonoBehaviour
     [SerializeField] private Transform armetureRoot;
     [SerializeField] private PlayerMovement playerMovement;
     [SerializeField] private Transform hipsBone;
-    [SerializeField] private CinemachineCamera ragdollCamera;
 
     [Header("Animation State/Clip names")]
     [SerializeField] private string faceUpStandUpStateName;
@@ -101,7 +100,8 @@ public class Ragdoll : MonoBehaviour
         currentState = RagdollState.Ragdoll;
         timeToWakeUp = Random.Range(minTimeToWakeUp, maxTimeToWakeUp);
 
-        AudioManager.Instance.PlayAt(AudioEvents.Instance.environment_hitWall, hitPoint);
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.PlayAt(AudioEvents.Instance.environment_hitWall, hitPoint);
     }
 
     private Rigidbody FindHitRigidbody(Vector3 hitPoint)
@@ -132,7 +132,6 @@ public class Ragdoll : MonoBehaviour
 
         animator.enabled = true;
         playerMovement.enabled = true;
-        ragdollCamera.Priority = 0;
     }
 
     private void EnableRagdoll()
@@ -144,7 +143,6 @@ public class Ragdoll : MonoBehaviour
 
         animator.enabled = false;
         playerMovement.enabled = false;
-        ragdollCamera.Priority = 2;
     }
 
     private void WalkingBehaviour()
